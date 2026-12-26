@@ -179,7 +179,7 @@
     const targetMarker = markers[idx];
 
     if (options.fly) {
-      map.flyTo([targetMove.lat, targetMove.lng], 12, {
+      map.flyTo([targetMove.lat, targetMove.lng], 16, {
         duration: 0.9
       });
     }
