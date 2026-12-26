@@ -1,36 +1,47 @@
-# 나의 이사 발자취 (Footprint)
+# 靑雲浮生記 (청운부생기) — Personal Life Archive
 
-태어나서 지금까지 살았던 집과 이동 경로를 **타임라인 + 지도**로 한눈에 볼 수 있는 정적 웹페이지입니다.
+**靑雲(김민성, 1985.03.02~)** 의 삶과 발자취를 기록하는 정적 웹 아카이브입니다.
 
-## 1. 내 기록으로 수정하기
+- **웹사이트 (GitHub Pages):** https://justiniankim.github.io/Footprint/
+- **저장소:** `https://github.com/JustinianKim/Footprint` (`main` 브랜치 자동 배포)
 
-[`data.js`](./data.js) 파일을 열어서 아래 항목을 본인의 기록에 맞게 수정하세요.
+---
 
-- `PROFILE_CONFIG`: 페이지 제목, 부제목, 작성자 이름
-- `MOVES_DATA`: 이사 기록 목록 (시간순)
-  - `title`: 카드 제목 (예: `"첫 번째 집 — 서울 마포구"`)
-  - `region`: 시/구/동 단위 지역명 (**개인정보 보호를 위해 상세 주소·호수는 적지 않는 것을 권장합니다**)
-  - `period`, `years`: 거주 기간 및 햇수
-  - `lat`, `lng`: 위도, 경도 (구글 지도/카카오맵에서 원하는 동네 위치를 우클릭하면 복사 가능)
-  - `summary`, `highlights`: 기억에 남는 일이나 키워드
-  - `image`: 사진 파일 경로 (선택사항, 예: `"images/house1.jpg"`)
+## 1. 페이지 및 파일 구성
 
-> 수정한 뒤 [`index.html`](./index.html)을 브라우저로 바로 열면 별도 서버 없이도 결과를 확인할 수 있습니다.
+| 메뉴 | 페이지 | 데이터 파일 | 설명 |
+| --- | --- | --- | --- |
+| **메인 홈** | [`index.html`](./index.html) | `home.css` | 4개 카테고리 메뉴 및 전체 요약 통계 |
+| **桑梓記 · 머물렀던 자리들** | [`moves.html`](./moves.html) | [`data.js`](./data.js), `app.js` | 거주 이전 타임라인 + 지도 (실제 이사 26곳) |
+| **浪遊記 · 바다 건너 닿은 곳** | [`travel.html`](./travel.html) | [`travel-data.js`](./travel-data.js), `travel-app.js` | 해외 여행 타임라인 + 세계 지도 (현재 예시 데이터) |
+| **問字記 · 익혀온 말과 글** | [`languages.html`](./languages.html) | [`languages-data.js`](./languages-data.js) | 언어 학습·자격증 기록 (현재 예시 데이터) |
+| **破關記 · 끝을 본 이야기들** | [`games.html`](./games.html) | [`games-data.js`](./games-data.js) | 게임 클리어·플레이 기록 (현재 예시 데이터) |
 
-## 2. GitHub에 올리고 무료 웹사이트로 공개하기 (GitHub Pages)
+---
 
-1. [GitHub](https://github.com)에서 새 저장소(Repository)를 만듭니다. (예: `footprint`, **Public** 선택)
-2. 이 폴더에서 아래 명령어를 순서대로 실행하거나, GitHub 웹에서 파일(`index.html`, `styles.css`, `app.js`, `data.js`, `README.md`)을 직접 업로드합니다.
+## 2. 데이터 수정 및 관리 원칙
+
+다른 PC나 새 대화에서 작업을 이어갈 때 아래 규칙을 유지해 주세요.
+
+1. **개인정보 보호 (Public 저장소):**
+   - 거주지 주소는 **도로명/지번·아파트 단지명·동(棟) 번호까지만** 표기하고, **호수(예: 1803호)·주민등록번호·군번·가족 성명** 등 민감 정보는 절대 넣지 않습니다.
+2. **거주 이전 집계 기준 (`data.js`):**
+   - 실제 거주지 이동(`출생등록`, `전입`)만 항목으로 등록합니다.
+   - `행정구역변경`, `도로명주소 전환`, `구획정리`, `통반변경`, `명칭변경`, `세대주변경` 등 실제 이사가 아닌 행정 변동은 별도 항목으로 세지 않고 해당 시기 `summary`에만 참고로 적습니다.
+3. **지도 타일 및 좌표 (`app.js`, `travel-app.js`):**
+   - Leaflet 기반이며, **OpenStreetMap**을 기본으로 사용하고 타일 로딩 오류 시 **Esri 지도**로 자동 전환(폴백)됩니다.
+   - 지도 핀 위치는 주소 텍스트가 아니라 각 항목의 `lat`, `lng`(WGS84 위도·경도) 좌표를 직접 사용합니다.
+4. **캐시 무효화:**
+   - GitHub Pages 정적 파일 캐시 때문에 수정이 바로 보이지 않을 수 있으므로, `.js`나 `.css`를 수정할 때는 연결된 HTML 파일의 `?v=숫자` 쿼리를 함께 올려줍니다.
+
+---
+
+## 3. 배포 방법
+
+이 폴더에서 수정 후 `main` 브랜치로 푸시하면 GitHub Pages가 1~2분 내에 자동 갱신됩니다.
 
 ```bash
-git init
 git add .
-git commit -m "Add moving history webpage"
-git branch -M main
-git remote add origin https://github.com/<본인아이디>/<저장소이름>.git
-git push -u origin main
+git commit -m "Update archive data"
+git push
 ```
-
-3. GitHub 저장소 페이지에서 **Settings** → **Pages**로 이동합니다.
-4. **Build and deployment**의 Source를 `Deploy from a branch`로 두고, Branch를 `main` / `(root)`로 선택한 뒤 **Save**를 누릅니다.
-5. 1~2분 후 상단에 표시되는 `https://<본인아이디>.github.io/<저장소이름>/` 주소로 접속할 수 있습니다.
