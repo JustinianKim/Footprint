@@ -5,9 +5,9 @@
  */
 
 const PROFILE_CONFIG = {
-  title: "김민성의 이사 발자취",
-  subtitle: "1985년부터 현재까지, 내가 머물렀던 공간과 시간의 기록",
-  author: "김민성"
+  title: "거주 이전 기록 — 靑雲浮生記",
+  subtitle: "1985년부터 현재까지, 머물렀던 공간과 시간의 기록",
+  author: "靑雲"
 };
 
 const MOVES_DATA = [

@@ -7,7 +7,7 @@
  */
 
 const TRAVEL_CONFIG = {
-  title: "김민성의 해외 여행 기록",
+  title: "해외 여행 기록 — 靑雲浮生記",
   subtitle: "세계 곳곳에서 마주한 풍경과 기억의 발자취 (예시 데이터)"
 };
 

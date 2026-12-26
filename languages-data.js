@@ -5,7 +5,7 @@
  */
 
 const LANGUAGES_CONFIG = {
-  title: "김민성의 언어 학습 기록",
+  title: "언어 학습 기록 — 靑雲浮生記",
   subtitle: "배워온 언어들과 시험, 그리고 공부의 흔적 (예시 데이터)"
 };
 
