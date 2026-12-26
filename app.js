@@ -30,10 +30,37 @@
     scrollWheelZoom: true
   }).setView([36.5, 127.8], 7);
 
-  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+  const osmLayer = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
     maxZoom: 19
-  }).addTo(map);
+  });
+
+  const esriLayer = L.tileLayer(
+    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
+    {
+      attribution: "Tiles &copy; Esri",
+      maxZoom: 19
+    }
+  );
+
+  osmLayer.addTo(map);
+  L.control.layers(
+    {
+      "OpenStreetMap": osmLayer,
+      "Esri 지도": esriLayer
+    },
+    null,
+    { position: "topright" }
+  ).addTo(map);
+
+  let osmErrorCount = 0;
+  osmLayer.on("tileerror", () => {
+    osmErrorCount += 1;
+    if (osmErrorCount >= 3 && map.hasLayer(osmLayer)) {
+      map.removeLayer(osmLayer);
+      esriLayer.addTo(map);
+    }
+  });
 
   // 3. 이동 경로 선(Polyline) 그리기
   const latLngs = moves.map((m) => [m.lat, m.lng]);
