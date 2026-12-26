@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>해외 여행 기록 — 김민성의 인생 기록</title>
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  />
+  <link rel="stylesheet" href="styles.css?v=14" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-header">
+      <div class="brand-row">
+        <a href="index.html" class="btn back-btn" title="메인 홈으로 돌아가기">← 메인으로</a>
+        <div class="brand-area">
+          <h1 id="page-title">해외 여행 기록</h1>
+          <p id="page-subtitle">세계 곳곳에서 마주한 풍경과 기억의 발자취</p>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div class="stats-bar">
+          <div class="stat-pill">방문 국가 <strong id="stat-countries">0</strong></div>
+          <div class="stat-pill">여행 횟수 <strong id="stat-trips">0</strong></div>
+        </div>
+        <button type="button" class="btn" id="btn-fit-all" title="모든 여행지가 보이도록 지도 맞춤">
+          전체 보기
+        </button>
+        <button type="button" class="btn btn-primary" id="btn-play">
+          ▶ 발자취 재생
+        </button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <section class="timeline-panel" aria-label="해외 여행 타임라인">
+        <div class="timeline-toolbar">
+          <span>Travel Log</span>
+          <div class="nav-arrows">
+            <button type="button" class="icon-btn" id="btn-prev" title="이전 여행">↑</button>
+            <button type="button" class="icon-btn" id="btn-next" title="다음 여행">↓</button>
+          </div>
+        </div>
+        <div class="timeline-list" id="timeline-list"></div>
+      </section>
+
+      <section class="map-panel" aria-label="해외 여행 지도">
+        <div id="map"></div>
+      </section>
+    </main>
+  </div>
+
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
+  <script src="travel-data.js?v=14"></script>
+  <script src="travel-app.js?v=14"></script>
+</body>
+</html>

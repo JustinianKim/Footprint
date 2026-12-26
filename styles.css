@@ -50,6 +50,17 @@ body {
   flex-shrink: 0;
 }
 
+.brand-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.back-btn {
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
 .brand-area h1 {
   font-size: 1.35rem;
   font-weight: 700;

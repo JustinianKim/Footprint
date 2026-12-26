@@ -3,61 +3,78 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>나의 이사 발자취</title>
-  <link
-    rel="stylesheet"
-    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
-    crossorigin=""
-  />
-  <link rel="stylesheet" href="styles.css?v=2" />
+  <title>김민성의 인생 기록 — Life Archive</title>
+  <link rel="stylesheet" href="home.css?v=14" />
 </head>
 <body>
-  <div class="app-shell">
-    <header class="top-header">
-      <div class="brand-area">
-        <h1 id="page-title">나의 이사 발자취</h1>
-        <p id="page-subtitle">태어나서 지금까지, 내가 머물렀던 공간과 시간의 기록</p>
-      </div>
-
-      <div class="header-controls">
-        <div class="stats-bar" id="stats-bar">
-          <div class="stat-pill">머문 곳 <strong id="stat-places">0</strong></div>
-          <div class="stat-pill">이사 횟수 <strong id="stat-moves">0</strong></div>
-        </div>
-        <button type="button" class="btn" id="btn-fit-all" title="모든 위치가 보이도록 지도 맞춤">
-          전체 보기
-        </button>
-        <button type="button" class="btn btn-primary" id="btn-play">
-          ▶ 발자취 재생
-        </button>
-      </div>
+  <main class="home-container">
+    <header class="hero">
+      <span class="hero-badge">Life Archive</span>
+      <h1>김민성의 인생 기록</h1>
+      <p>1985년부터 지금까지, 내가 머물렀던 공간과 걸어온 길, 그리고 세계 곳곳의 발자취를 기록합니다.</p>
     </header>
 
-    <main class="main-content">
-      <section class="timeline-panel" aria-label="이사 타임라인">
-        <div class="timeline-toolbar">
-          <span>Timeline</span>
-          <div class="nav-arrows">
-            <button type="button" class="icon-btn" id="btn-prev" title="이전 집">↑</button>
-            <button type="button" class="icon-btn" id="btn-next" title="다음 집">↓</button>
-          </div>
+    <section class="menu-grid" aria-label="메인 메뉴">
+      <a href="moves.html" class="menu-card">
+        <div>
+          <div class="card-icon icon-blue" aria-hidden="true">🏠</div>
+          <h2>거주 이전 기록</h2>
+          <p>태어나서 지금까지 살았던 집과 동네, 이동 경로를 타임라인과 지도로 한눈에 봅니다.</p>
         </div>
-        <div class="timeline-list" id="timeline-list"></div>
-      </section>
+        <div class="card-footer">
+          <span class="card-stat" id="home-moves-stat">머문 곳 26곳</span>
+          <span class="card-cta">열어보기 →</span>
+        </div>
+      </a>
 
-      <section class="map-panel" aria-label="이사 이동 경로 지도">
-        <div id="map"></div>
-      </section>
-    </main>
-  </div>
+      <a href="travel.html" class="menu-card teal-theme">
+        <div>
+          <div class="card-icon icon-teal" aria-hidden="true">✈️</div>
+          <h2>해외 여행 기록</h2>
+          <p>세계 지도 위에 남긴 해외 여행지, 방문 국가, 그리고 여행지별 기억을 정리합니다.</p>
+        </div>
+        <div class="card-footer">
+          <span class="card-stat" id="home-travel-stat">방문 국가 3개국</span>
+          <span class="card-cta">열어보기 →</span>
+        </div>
+      </a>
 
-  <script
-    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
-    crossorigin=""
-  ></script>
-  <script src="data.js?v=13"></script>
-  <script src="app.js?v=13"></script>
+      <div class="menu-card is-disabled" aria-disabled="true">
+        <div>
+          <div class="card-icon icon-muted" aria-hidden="true">📖</div>
+          <h2>인생 타임라인 · 커리어</h2>
+          <p>학창시절, 군 복무, 직장 생활 등 주요 인생 이벤트를 연도별로 정리할 공간입니다.</p>
+        </div>
+        <div class="card-footer">
+          <span class="card-stat">추가 예정</span>
+          <span class="card-stat">준비 중</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="home-footer">
+    김민성 · Personal Life Archive
+  </footer>
+
+  <script src="data.js?v=14"></script>
+  <script src="travel-data.js?v=14"></script>
+  <script>
+    (function () {
+      if (typeof MOVES_DATA !== "undefined" && Array.isArray(MOVES_DATA)) {
+        const el = document.getElementById("home-moves-stat");
+        if (el) {
+          el.textContent = `머문 곳 ${MOVES_DATA.length}곳 · 이사 ${Math.max(0, MOVES_DATA.length - 1)}회`;
+        }
+      }
+      if (typeof TRAVEL_DATA !== "undefined" && Array.isArray(TRAVEL_DATA)) {
+        const el = document.getElementById("home-travel-stat");
+        if (el) {
+          const countries = new Set(TRAVEL_DATA.map((t) => t.country).filter(Boolean));
+          el.textContent = `방문 국가 ${countries.size}개국 · 여행 ${TRAVEL_DATA.length}회`;
+        }
+      }
+    })();
+  </script>
 </body>
 </html>
