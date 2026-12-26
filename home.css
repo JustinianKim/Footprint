@@ -147,6 +147,12 @@ body {
   letter-spacing: -0.01em;
 }
 
+.card-subtitle {
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
 .menu-card p {
   font-size: 0.92rem;
   color: var(--text-muted);

@@ -5,7 +5,7 @@
  */
 
 const PROFILE_CONFIG = {
-  title: "거주 이전 기록 — 靑雲浮生記",
+  title: "桑梓記 · 머물렀던 자리들",
   subtitle: "1985년부터 현재까지, 머물렀던 공간과 시간의 기록",
   author: "靑雲"
 };

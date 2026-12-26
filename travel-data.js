@@ -7,7 +7,7 @@
  */
 
 const TRAVEL_CONFIG = {
-  title: "해외 여행 기록 — 靑雲浮生記",
+  title: "浪遊記 · 바다 건너 닿은 곳",
   subtitle: "세계 곳곳에서 마주한 풍경과 기억의 발자취 (예시 데이터)"
 };
 

@@ -7,7 +7,7 @@
  */
 
 const GAMES_CONFIG = {
-  title: "게임 클리어 기록 — 靑雲浮生記",
+  title: "破關記 · 끝을 본 이야기들",
   subtitle: "엔딩을 본 명작들과 플레이의 추억 (예시 데이터)"
 };
 
