@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>언어 학습 기록 — 김민성의 인생 기록</title>
+  <link rel="stylesheet" href="archive.css?v=15" />
+</head>
+<body>
+  <header class="top-header">
+    <div class="brand-row">
+      <a href="index.html" class="btn">← 메인으로</a>
+      <div class="brand-area">
+        <h1 id="page-title">언어 학습 기록</h1>
+        <p id="page-subtitle">배워온 언어들과 시험, 그리고 공부의 흔적</p>
+      </div>
+    </div>
+    <div class="stats-bar">
+      <div class="stat-pill">학습 언어 <strong id="stat-total">0</strong></div>
+      <div class="stat-pill">학습 중 <strong id="stat-active">0</strong></div>
+    </div>
+  </header>
+
+  <main class="archive-container">
+    <div class="filter-bar" id="filter-bar"></div>
+    <section class="card-grid" id="card-grid" aria-label="언어 학습 목록"></section>
+  </main>
+
+  <script src="languages-data.js?v=15"></script>
+  <script>
+    (function () {
+      const items = Array.isArray(LANGUAGES_DATA) ? LANGUAGES_DATA : [];
+      if (typeof LANGUAGES_CONFIG !== "undefined") {
+        if (LANGUAGES_CONFIG.title) {
+          document.getElementById("page-title").textContent = LANGUAGES_CONFIG.title;
+          document.title = LANGUAGES_CONFIG.title;
+        }
+        if (LANGUAGES_CONFIG.subtitle) {
+          document.getElementById("page-subtitle").textContent = LANGUAGES_CONFIG.subtitle;
+        }
+      }
+
+      const uniqueLangs = new Set(items.map((i) => i.language).filter(Boolean));
+      const activeCount = items.filter((i) => i.status === "학습 중").length;
+      document.getElementById("stat-total").textContent = `${uniqueLangs.size}개`;
+      document.getElementById("stat-active").textContent = `${activeCount}개`;
+
+      const statuses = ["전체", ...new Set(items.map((i) => i.status).filter(Boolean))];
+      let currentFilter = "전체";
+
+      const filterBar = document.getElementById("filter-bar");
+      const grid = document.getElementById("card-grid");
+
+      function escapeHtml(str) {
+        if (!str) return "";
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;");
+      }
+
+      function renderFilters() {
+        filterBar.innerHTML = "";
+        statuses.forEach((st) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `filter-btn${st === currentFilter ? " active" : ""}`;
+          btn.textContent = st;
+          btn.addEventListener("click", () => {
+            currentFilter = st;
+            renderFilters();
+            renderCards();
+          });
+          filterBar.appendChild(btn);
+        });
+      }
+
+      function renderCards() {
+        grid.innerHTML = "";
+        const filtered = currentFilter === "전체"
+          ? items
+          : items.filter((i) => i.status === currentFilter);
+
+        filtered.forEach((item) => {
+          const card = document.createElement("article");
+          card.className = "entry-card";
+          const badgeClass = item.status === "목표 달성" ? "badge-teal" : "badge-amber";
+          const tagsHtml = Array.isArray(item.tags) && item.tags.length > 0
+            ? `<div class="chip-row">${item.tags.map((t) => `<span class="chip"># ${escapeHtml(t)}</span>`).join("")}</div>`
+            : "";
+
+          card.innerHTML = `
+            <div class="entry-meta">
+              <span class="entry-date">${escapeHtml(item.period)}</span>
+              ${item.status ? `<span class="entry-badge ${badgeClass}">${escapeHtml(item.status)}</span>` : ""}
+            </div>
+            <h2 class="entry-title">${escapeHtml(item.title)}</h2>
+            ${item.level ? `<div class="entry-sub">${escapeHtml(item.level)}</div>` : ""}
+            ${item.summary ? `<p class="entry-summary">${escapeHtml(item.summary)}</p>` : ""}
+            ${tagsHtml}
+          `;
+          grid.appendChild(card);
+        });
+      }
+
+      renderFilters();
+      renderCards();
+    })();
+  </script>
+</body>
+</html>

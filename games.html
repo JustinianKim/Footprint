@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>게임 클리어 기록 — 김민성의 인생 기록</title>
+  <link rel="stylesheet" href="archive.css?v=15" />
+</head>
+<body>
+  <header class="top-header">
+    <div class="brand-row">
+      <a href="index.html" class="btn">← 메인으로</a>
+      <div class="brand-area">
+        <h1 id="page-title">게임 클리어 기록</h1>
+        <p id="page-subtitle">엔딩을 본 명작들과 플레이의 추억</p>
+      </div>
+    </div>
+    <div class="stats-bar">
+      <div class="stat-pill">클리어 <strong id="stat-total">0</strong></div>
+      <div class="stat-pill">100% · 플래티넘 <strong id="stat-perfect">0</strong></div>
+    </div>
+  </header>
+
+  <main class="archive-container">
+    <div class="filter-bar" id="filter-bar"></div>
+    <section class="card-grid" id="card-grid" aria-label="게임 클리어 목록"></section>
+  </main>
+
+  <script src="games-data.js?v=15"></script>
+  <script>
+    (function () {
+      const items = Array.isArray(GAMES_DATA) ? GAMES_DATA : [];
+      if (typeof GAMES_CONFIG !== "undefined") {
+        if (GAMES_CONFIG.title) {
+          document.getElementById("page-title").textContent = GAMES_CONFIG.title;
+          document.title = GAMES_CONFIG.title;
+        }
+        if (GAMES_CONFIG.subtitle) {
+          document.getElementById("page-subtitle").textContent = GAMES_CONFIG.subtitle;
+        }
+      }
+
+      const perfectCount = items.filter((i) => i.isPerfect).length;
+      document.getElementById("stat-total").textContent = `${items.length}작`;
+      document.getElementById("stat-perfect").textContent = `${perfectCount}작`;
+
+      const platforms = ["전체", ...new Set(items.map((i) => i.platform).filter(Boolean))];
+      let currentFilter = "전체";
+
+      const filterBar = document.getElementById("filter-bar");
+      const grid = document.getElementById("card-grid");
+
+      function escapeHtml(str) {
+        if (!str) return "";
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;");
+      }
+
+      function renderFilters() {
+        filterBar.innerHTML = "";
+        platforms.forEach((pf) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `filter-btn${pf === currentFilter ? " active" : ""}`;
+          btn.textContent = pf;
+          btn.addEventListener("click", () => {
+            currentFilter = pf;
+            renderFilters();
+            renderCards();
+          });
+          filterBar.appendChild(btn);
+        });
+      }
+
+      function renderCards() {
+        grid.innerHTML = "";
+        const filtered = currentFilter === "전체"
+          ? items
+          : items.filter((i) => i.platform === currentFilter);
+
+        filtered.forEach((item) => {
+          const card = document.createElement("article");
+          card.className = "entry-card";
+          const tagsHtml = Array.isArray(item.tags) && item.tags.length > 0
+            ? `<div class="chip-row">${item.tags.map((t) => `<span class="chip"># ${escapeHtml(t)}</span>`).join("")}</div>`
+            : "";
+
+          const metaParts = [item.clearDate, item.playtime, item.rating].filter(Boolean);
+
+          card.innerHTML = `
+            <div class="entry-meta">
+              <span class="entry-date">${escapeHtml(metaParts.join(" · "))}</span>
+              ${item.platform ? `<span class="entry-badge badge-purple">${escapeHtml(item.platform)}</span>` : ""}
+            </div>
+            <h2 class="entry-title">${escapeHtml(item.title)}</h2>
+            ${item.summary ? `<p class="entry-summary">${escapeHtml(item.summary)}</p>` : ""}
+            ${tagsHtml}
+          `;
+          grid.appendChild(card);
+        });
+      }
+
+      renderFilters();
+      renderCards();
+    })();
+  </script>
+</body>
+</html>

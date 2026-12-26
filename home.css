@@ -9,6 +9,10 @@
   --accent-soft: #e9effc;
   --teal: #0f766e;
   --teal-soft: #e6f4f1;
+  --amber: #b45309;
+  --amber-soft: #fef3c7;
+  --purple: #6d28d9;
+  --purple-soft: #ede9fe;
   --shadow-sm: 0 2px 8px rgba(31, 36, 33, 0.05);
   --shadow-md: 0 12px 30px rgba(31, 36, 33, 0.09);
   --radius: 18px;
@@ -126,6 +130,16 @@ body {
   color: var(--text-muted);
 }
 
+.icon-amber {
+  background: var(--amber-soft);
+  color: var(--amber);
+}
+
+.icon-purple {
+  background: var(--purple-soft);
+  color: var(--purple);
+}
+
 .menu-card h2 {
   font-size: 1.25rem;
   font-weight: 700;
@@ -161,6 +175,14 @@ body {
 
 .menu-card.teal-theme .card-cta {
   color: var(--teal);
+}
+
+.menu-card.amber-theme .card-cta {
+  color: var(--amber);
+}
+
+.menu-card.purple-theme .card-cta {
+  color: var(--purple);
 }
 
 .home-footer {

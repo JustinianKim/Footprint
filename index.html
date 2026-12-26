@@ -4,14 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>김민성의 인생 기록 — Life Archive</title>
-  <link rel="stylesheet" href="home.css?v=14" />
+  <link rel="stylesheet" href="home.css?v=15" />
 </head>
 <body>
   <main class="home-container">
     <header class="hero">
       <span class="hero-badge">Life Archive</span>
       <h1>김민성의 인생 기록</h1>
-      <p>1985년부터 지금까지, 내가 머물렀던 공간과 걸어온 길, 그리고 세계 곳곳의 발자취를 기록합니다.</p>
+      <p>1985년부터 지금까지, 내가 머물렀던 공간과 걸어온 길, 그리고 배움과 취미의 발자취를 기록합니다.</p>
     </header>
 
     <section class="menu-grid" aria-label="메인 메뉴">
@@ -39,17 +39,29 @@
         </div>
       </a>
 
-      <div class="menu-card is-disabled" aria-disabled="true">
+      <a href="languages.html" class="menu-card amber-theme">
         <div>
-          <div class="card-icon icon-muted" aria-hidden="true">📖</div>
-          <h2>인생 타임라인 · 커리어</h2>
-          <p>학창시절, 군 복무, 직장 생활 등 주요 인생 이벤트를 연도별로 정리할 공간입니다.</p>
+          <div class="card-icon icon-amber" aria-hidden="true">🗣️</div>
+          <h2>언어 학습 기록</h2>
+          <p>배워온 외국어, 취득한 어학 자격증, 그리고 꾸준히 쌓아온 공부의 흔적을 모았습니다.</p>
         </div>
         <div class="card-footer">
-          <span class="card-stat">추가 예정</span>
-          <span class="card-stat">준비 중</span>
+          <span class="card-stat" id="home-lang-stat">학습 언어 3개</span>
+          <span class="card-cta">열어보기 →</span>
         </div>
-      </div>
+      </a>
+
+      <a href="games.html" class="menu-card purple-theme">
+        <div>
+          <div class="card-icon icon-purple" aria-hidden="true">🎮</div>
+          <h2>게임 클리어 기록</h2>
+          <p>엔딩을 본 명작 게임들과 플랫폼별 클리어 내역, 플레이 타임 및 한줄 평을 남깁니다.</p>
+        </div>
+        <div class="card-footer">
+          <span class="card-stat" id="home-games-stat">클리어 4작</span>
+          <span class="card-cta">열어보기 →</span>
+        </div>
+      </a>
     </section>
   </main>
 
@@ -57,8 +69,10 @@
     김민성 · Personal Life Archive
   </footer>
 
-  <script src="data.js?v=14"></script>
-  <script src="travel-data.js?v=14"></script>
+  <script src="data.js?v=15"></script>
+  <script src="travel-data.js?v=15"></script>
+  <script src="languages-data.js?v=15"></script>
+  <script src="games-data.js?v=15"></script>
   <script>
     (function () {
       if (typeof MOVES_DATA !== "undefined" && Array.isArray(MOVES_DATA)) {
@@ -72,6 +86,20 @@
         if (el) {
           const countries = new Set(TRAVEL_DATA.map((t) => t.country).filter(Boolean));
           el.textContent = `방문 국가 ${countries.size}개국 · 여행 ${TRAVEL_DATA.length}회`;
+        }
+      }
+      if (typeof LANGUAGES_DATA !== "undefined" && Array.isArray(LANGUAGES_DATA)) {
+        const el = document.getElementById("home-lang-stat");
+        if (el) {
+          const langs = new Set(LANGUAGES_DATA.map((l) => l.language).filter(Boolean));
+          el.textContent = `학습 언어 ${langs.size}개`;
+        }
+      }
+      if (typeof GAMES_DATA !== "undefined" && Array.isArray(GAMES_DATA)) {
+        const el = document.getElementById("home-games-stat");
+        if (el) {
+          const perfect = GAMES_DATA.filter((g) => g.isPerfect).length;
+          el.textContent = `클리어 ${GAMES_DATA.length}작 · 100% ${perfect}작`;
         }
       }
     })();
