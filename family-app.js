@@ -10,7 +10,7 @@ const VIEWPORT_KEY = 'family_tree_viewport';
 
 const I18N_DICT = {
     ko: {
-        title: '가계도 편집기',
+        title: '世譜記 · 대를 이어 내려온 계보',
         searchPlaceholder: '인물 검색 (이름, 본관, 지명, 날짜...)',
         cleanUpBtn: '배치 정리',
         cleanUpTitle: '카드 겹침 정리',
@@ -78,7 +78,7 @@ const I18N_DICT = {
         deleteSpouseBtn: '배우자 삭제'
     },
     zh: {
-        title: '家族樹編輯器',
+        title: '世譜記 · 家族世系',
         searchPlaceholder: '搜尋人物 (姓名, 本貫, 地名, 日期...)',
         cleanUpBtn: '整理佈局',
         cleanUpTitle: '整理卡片重疊',
@@ -468,10 +468,10 @@ class SearchableSelect {
         if (currentVal) {
             const selectedOption = this.options.find(o => o.id === currentVal);
             this.selectedText.textContent = selectedOption ? selectedOption.name : (dict[this.placeholder] || this.placeholder);
-            this.selectedText.classList.remove('text-slate-500');
+            this.selectedText.classList.remove('select-placeholder');
         } else {
             this.selectedText.textContent = dict[this.placeholder] || this.placeholder;
-            this.selectedText.classList.add('text-slate-500');
+            this.selectedText.classList.add('select-placeholder');
         }
     }
 
@@ -1213,14 +1213,14 @@ function addSpouseRow(spouseData = null) {
     row.className = 'flex gap-3 items-start animate-in fade-in slide-in-from-top-2 duration-200';
     row.innerHTML = `
         <div class="flex-[1.5] searchable-select">
-            <div class="select-trigger px-3 py-2 text-sm rounded-lg">
+            <div class="select-trigger px-3 py-2 text-sm">
                 <div class="flex items-center gap-2">
                     <button type="button" class="select-target-btn" title="${dict.selectDirectly}">
                         <i data-lucide="mouse-pointer-2" class="w-3.5 h-3.5"></i>
                     </button>
                     <span class="selected-text">${dict.spousePlaceholder}</span>
                 </div>
-                <i data-lucide="chevron-down" class="w-4 h-4 text-slate-500"></i>
+                <i data-lucide="chevron-down" class="w-4 h-4 text-[#6c5d4a]"></i>
             </div>
             <div class="select-dropdown hidden">
                 <div class="select-search-container p-2">
@@ -1231,14 +1231,14 @@ function addSpouseRow(spouseData = null) {
             <input type="hidden" class="spouse-id-input" value="${spouseId}">
         </div>
         <div class="flex-1">
-            <input type="text" class="wedding-date-input w-full bg-[#0f172a] border border-slate-700 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-pink-500 focus:outline-none transition-all" 
+            <input type="text" class="wedding-date-input hanji-input w-full px-3 py-2 text-sm" 
                 placeholder="${dict.weddingDatePlaceholder}" value="${weddingDate}">
         </div>
         <div class="flex-1">
-            <input type="text" class="divorce-date-input w-full bg-[#0f172a] border border-slate-700 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-slate-500 focus:outline-none transition-all" 
+            <input type="text" class="divorce-date-input hanji-input w-full px-3 py-2 text-sm" 
                 placeholder="${dict.divorceDatePlaceholder}" value="${divorceDate}">
         </div>
-        <button type="button" class="remove-spouse-btn p-2 text-slate-500 hover:text-red-400 transition-colors shrink-0" title="${dict.deleteSpouseBtn}">
+        <button type="button" class="remove-spouse-btn hanji-icon-btn hanji-icon-danger shrink-0" title="${dict.deleteSpouseBtn}">
             <i data-lucide="trash-2" class="w-4 h-4"></i>
         </button>
     `;
@@ -1442,7 +1442,7 @@ function startSelectionMode(targetType) {
     overlay.innerHTML = `
         <i data-lucide="mouse-pointer-2" class="w-5 h-5"></i>
         <span>연결할 <strong>${label}</strong> 카드를 클릭하세요</span>
-        <button id="cancelSelectionBtn" class="ml-4 bg-white/20 hover:bg-white/30 px-3 py-1 rounded-lg text-sm transition-colors">취소</button>
+        <button id="cancelSelectionBtn" class="ml-4 border border-[#f4ebd7]/60 hover:bg-[#f4ebd7] hover:text-[#1e1812] px-3 py-1 text-sm transition-colors">취소</button>
     `;
     document.body.appendChild(overlay);
     lucide.createIcons();
@@ -1667,9 +1667,9 @@ function render() {
 
         const birthStr = state.options.showBirth ? (person.birth || '') : '';
         const deathStr = state.options.showDeath && person.death ? `~ ${person.death}` : '';
-        const dateLine = (birthStr || deathStr) ? `<div class="text-slate-300 font-medium mb-1">${birthStr} ${deathStr}</div>` : '';
+        const dateLine = (birthStr || deathStr) ? `<div class="person-date">${birthStr} ${deathStr}</div>` : '';
         const translatedAddress = translateAddress(person.birthPlace, person.birth);
-        const addressLine = state.options.showAddress && person.birthPlace ? `<div class="text-slate-400 break-all line-clamp-2">${translatedAddress}</div>` : '';
+        const addressLine = state.options.showAddress && person.birthPlace ? `<div class="person-address line-clamp-2">${translatedAddress}</div>` : '';
         const notesIndicator = person.notes ? `<div class="notes-indicator" title="${person.notes}"><i data-lucide="sticky-note" class="w-3.5 h-3.5"></i></div>` : '';
 
         card.innerHTML = `
@@ -1833,9 +1833,11 @@ function drawTextOnLine(p1, p2, text) {
     rect.setAttribute('y', bbox.y - 2);
     rect.setAttribute('width', bbox.width + 8);
     rect.setAttribute('height', bbox.height + 4);
-    rect.setAttribute('rx', 4);
-    rect.setAttribute('fill', '#0f172a');
-    rect.setAttribute('opacity', '0.8');
+    rect.setAttribute('rx', 2);
+    rect.setAttribute('fill', '#f4ebd7');
+    rect.setAttribute('stroke', 'rgba(42, 34, 26, 0.28)');
+    rect.setAttribute('stroke-width', '1');
+    rect.setAttribute('opacity', '0.94');
 
     lineGroup.insertBefore(rect, textEl);
 }
