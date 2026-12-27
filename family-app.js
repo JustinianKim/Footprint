@@ -6,6 +6,8 @@
 const CARD_W = 300;
 const CARD_H_LOGICAL = 120; // Logical height for line connections and snapping
 const STORAGE_KEY = 'family_tree_data';
+const DATA_VERSION_KEY = 'family_tree_data_version';
+const DATA_VERSION = '2026-12-27-v2';
 const VIEWPORT_KEY = 'family_tree_viewport';
 
 const I18N_DICT = {
@@ -581,8 +583,8 @@ function loadData() {
                 updateOptionsUI();
             }
             updateLanguageUI();
-            if (isSamplePeople(state.people)) {
-                loadDefaultFamilyJson();
+            if (isSamplePeople(state.people) || localStorage.getItem(DATA_VERSION_KEY) !== DATA_VERSION) {
+                loadDefaultFamilyJson(true);
             }
         } catch (e) {
             state.people = SAMPLE_DATA.people;
@@ -601,7 +603,7 @@ function loadData() {
 
 async function loadDefaultFamilyJson(forceSave = false) {
     try {
-        const res = await fetch('./family-data.json');
+        const res = await fetch(`./family-data.json?v=${encodeURIComponent(DATA_VERSION)}`);
         if (!res.ok) return false;
         const data = await res.json();
         if (!data || !Array.isArray(data.people)) return false;
@@ -614,6 +616,7 @@ async function loadDefaultFamilyJson(forceSave = false) {
             updateOptionsUI();
         }
         updateLanguageUI();
+        localStorage.setItem(DATA_VERSION_KEY, DATA_VERSION);
         if (forceSave) saveData();
         render();
         if (!loadViewportState() || forceSave) {
