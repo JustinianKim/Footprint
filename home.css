@@ -89,7 +89,7 @@ body {
 .hero p {
   font-size: 0.96rem;
   color: var(--ink-soft);
-  max-width: 620px;
+  word-break: keep-all;
 }
 
 /* 붉은 낙관 (Red Seal Stamp) */
