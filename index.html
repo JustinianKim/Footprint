@@ -10,7 +10,7 @@
     href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="home.css?v=32" />
+  <link rel="stylesheet" href="home.css?v=36" />
 </head>
 <body>
   <div class="book-frame">
@@ -71,7 +71,19 @@
             <p>엔딩을 본 명작 게임들과 플랫폼별 클리어 내역, 플레이 타임 및 한줄 평을 남깁니다.</p>
           </div>
           <div class="card-footer">
-            <span class="card-stat" id="home-games-stat">클리어 4작</span>
+            <span class="card-stat" id="home-games-stat">클리어 24작</span>
+            <span class="card-cta">펼쳐보기 →</span>
+          </div>
+        </a>
+
+        <a href="works.html" class="menu-card span-2">
+          <div>
+            <div class="chapter-vol">卷之五</div>
+            <h2>匠心記 <span class="card-subtitle">· 손끝에서 피어난 것들</span></h2>
+            <p>직접 쓰고, 짓고, 담아낸 소설·음악·게임 영상 등 나만의 창작물 아카이브입니다.</p>
+          </div>
+          <div class="card-footer">
+            <span class="card-stat" id="home-works-stat">작품 3편</span>
             <span class="card-cta">펼쳐보기 →</span>
           </div>
         </a>
@@ -79,7 +91,7 @@
 
       <footer class="home-footer">
         <span>靑雲浮生記 · 1985.03.02 ~ 현재</span>
-        <span>卷之一 — 卷之四</span>
+        <span>卷之一 — 卷之五</span>
       </footer>
     </main>
   </div>
@@ -87,7 +99,8 @@
   <script src="data.js?v=32"></script>
   <script src="travel-data.js?v=32"></script>
   <script src="languages-data.js?v=35"></script>
-  <script src="games-data.js?v=34"></script>
+  <script src="games-data.js?v=36"></script>
+  <script src="works-data.js?v=36"></script>
   <script>
     (function () {
       if (typeof MOVES_DATA !== "undefined" && Array.isArray(MOVES_DATA)) {
@@ -115,6 +128,13 @@
         if (el) {
           const series = new Set(GAMES_DATA.map((g) => g.series).filter(Boolean));
           el.textContent = `클리어 ${GAMES_DATA.length}작 · ${series.size}개 분류`;
+        }
+      }
+      if (typeof WORKS_DATA !== "undefined" && Array.isArray(WORKS_DATA)) {
+        const el = document.getElementById("home-works-stat");
+        if (el) {
+          const cats = new Set(WORKS_DATA.map((w) => w.category).filter(Boolean));
+          el.textContent = `작품 ${WORKS_DATA.length}편 · ${cats.size}개 분야`;
         }
       }
     })();

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>匠心記 · 손끝에서 피어난 것들 — 靑雲浮生記</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="archive.css?v=36" />
+</head>
+<body>
+  <header class="top-header">
+    <div class="brand-row">
+      <a href="index.html" class="btn">← 메인으로</a>
+      <div class="brand-area">
+        <h1 id="page-title">匠心記 · 손끝에서 피어난 것들</h1>
+        <p id="page-subtitle">직접 쓰고, 짓고, 담아낸 소설·음악·게임 영상의 기록</p>
+      </div>
+    </div>
+    <div class="stats-bar">
+      <div class="stat-pill">작품 <strong id="stat-total">0</strong></div>
+      <div class="stat-pill">분야 <strong id="stat-cats">0</strong></div>
+    </div>
+  </header>
+
+  <main class="archive-container">
+    <div class="archive-inner">
+      <div class="filter-bar" id="filter-bar"></div>
+      <section class="card-grid" id="card-grid" aria-label="창작물 목록"></section>
+    </div>
+  </main>
+
+  <script src="works-data.js?v=36"></script>
+  <script>
+    (function () {
+      const items = Array.isArray(WORKS_DATA) ? WORKS_DATA : [];
+      if (typeof WORKS_CONFIG !== "undefined") {
+        if (WORKS_CONFIG.title) {
+          document.getElementById("page-title").textContent = WORKS_CONFIG.title;
+          document.title = WORKS_CONFIG.title;
+        }
+        if (WORKS_CONFIG.subtitle) {
+          document.getElementById("page-subtitle").textContent = WORKS_CONFIG.subtitle;
+        }
+      }
+
+      const uniqueCats = [...new Set(items.map((i) => i.category).filter(Boolean))];
+      document.getElementById("stat-total").textContent = `${items.length}편`;
+      document.getElementById("stat-cats").textContent = `${uniqueCats.length}개`;
+
+      const filters = ["전체", ...uniqueCats];
+      let currentFilter = "전체";
+
+      const filterBar = document.getElementById("filter-bar");
+      const grid = document.getElementById("card-grid");
+
+      function escapeHtml(str) {
+        if (!str) return "";
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function renderFilters() {
+        filterBar.innerHTML = "";
+        filters.forEach((f) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `filter-btn${f === currentFilter ? " active" : ""}`;
+          const count = f === "전체" ? items.length : items.filter((i) => i.category === f).length;
+          btn.textContent = `${f} (${count})`;
+          btn.addEventListener("click", () => {
+            currentFilter = f;
+            renderFilters();
+            renderCards();
+          });
+          filterBar.appendChild(btn);
+        });
+      }
+
+      function renderCards() {
+        grid.innerHTML = "";
+        const filtered = currentFilter === "전체"
+          ? items
+          : items.filter((i) => i.category === currentFilter);
+
+        filtered.forEach((item) => {
+          const card = document.createElement("article");
+          card.className = "entry-card";
+          const tagsHtml = Array.isArray(item.tags) && item.tags.length > 0
+            ? `<div class="chip-row">${item.tags.map((t) => `<span class="chip"># ${escapeHtml(t)}</span>`).join("")}</div>`
+            : "";
+
+          const linkHtml = item.link
+            ? `<div style="margin-top:4px;"><a href="${escapeHtml(item.link)}" target="_blank" rel="noopener noreferrer" class="btn">작품 보기 ↗</a></div>`
+            : "";
+
+          card.innerHTML = `
+            <div class="entry-meta">
+              <span class="entry-date">${escapeHtml(item.date)}</span>
+              ${item.category ? `<span class="entry-badge badge-amber">${escapeHtml(item.category)}</span>` : ""}
+            </div>
+            <h2 class="entry-title">${escapeHtml(item.title)}</h2>
+            ${item.format ? `<div class="entry-sub">${escapeHtml(item.format)}</div>` : ""}
+            ${item.summary ? `<p class="entry-summary">${escapeHtml(item.summary)}</p>` : ""}
+            ${linkHtml}
+            ${tagsHtml}
+          `;
+          grid.appendChild(card);
+        });
+      }
+
+      renderFilters();
+      renderCards();
+    })();
+  </script>
+</body>
+</html>
