@@ -10,20 +10,20 @@
     href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="archive.css?v=32" />
+  <link rel="stylesheet" href="archive.css?v=33" />
 </head>
 <body>
   <header class="top-header">
     <div class="brand-row">
       <a href="index.html" class="btn">← 메인으로</a>
       <div class="brand-area">
-        <h1 id="page-title">게임 클리어 기록</h1>
+        <h1 id="page-title">破關記 · 끝을 본 이야기들</h1>
         <p id="page-subtitle">엔딩을 본 명작들과 플레이의 추억</p>
       </div>
     </div>
     <div class="stats-bar">
       <div class="stat-pill">클리어 <strong id="stat-total">0</strong></div>
-      <div class="stat-pill">100% · 플래티넘 <strong id="stat-perfect">0</strong></div>
+      <div class="stat-pill">분류 <strong id="stat-series">0</strong></div>
     </div>
   </header>
 
@@ -34,7 +34,7 @@
     </div>
   </main>
 
-  <script src="games-data.js?v=32"></script>
+  <script src="games-data.js?v=33"></script>
   <script>
     (function () {
       const items = Array.isArray(GAMES_DATA) ? GAMES_DATA : [];
@@ -48,11 +48,11 @@
         }
       }
 
-      const perfectCount = items.filter((i) => i.isPerfect).length;
+      const uniqueSeries = [...new Set(items.map((i) => i.series).filter(Boolean))];
       document.getElementById("stat-total").textContent = `${items.length}작`;
-      document.getElementById("stat-perfect").textContent = `${perfectCount}작`;
+      document.getElementById("stat-series").textContent = `${uniqueSeries.length}개`;
 
-      const platforms = ["전체", ...new Set(items.map((i) => i.platform).filter(Boolean))];
+      const filters = ["전체", ...uniqueSeries];
       let currentFilter = "전체";
 
       const filterBar = document.getElementById("filter-bar");
@@ -68,13 +68,14 @@
 
       function renderFilters() {
         filterBar.innerHTML = "";
-        platforms.forEach((pf) => {
+        filters.forEach((f) => {
           const btn = document.createElement("button");
           btn.type = "button";
-          btn.className = `filter-btn${pf === currentFilter ? " active" : ""}`;
-          btn.textContent = pf;
+          btn.className = `filter-btn${f === currentFilter ? " active" : ""}`;
+          const count = f === "전체" ? items.length : items.filter((i) => i.series === f).length;
+          btn.textContent = `${f} (${count})`;
           btn.addEventListener("click", () => {
-            currentFilter = pf;
+            currentFilter = f;
             renderFilters();
             renderCards();
           });
@@ -86,7 +87,7 @@
         grid.innerHTML = "";
         const filtered = currentFilter === "전체"
           ? items
-          : items.filter((i) => i.platform === currentFilter);
+          : items.filter((i) => i.series === currentFilter);
 
         filtered.forEach((item) => {
           const card = document.createElement("article");
@@ -95,14 +96,15 @@
             ? `<div class="chip-row">${item.tags.map((t) => `<span class="chip"># ${escapeHtml(t)}</span>`).join("")}</div>`
             : "";
 
-          const metaParts = [item.clearDate, item.playtime, item.rating].filter(Boolean);
+          const metaParts = [item.releaseYear, item.developer].filter(Boolean);
 
           card.innerHTML = `
             <div class="entry-meta">
               <span class="entry-date">${escapeHtml(metaParts.join(" · "))}</span>
-              ${item.platform ? `<span class="entry-badge badge-purple">${escapeHtml(item.platform)}</span>` : ""}
+              ${item.status ? `<span class="entry-badge badge-teal">${escapeHtml(item.status)}</span>` : ""}
             </div>
             <h2 class="entry-title">${escapeHtml(item.title)}</h2>
+            ${item.originalTitle ? `<div class="entry-sub">${escapeHtml(item.originalTitle)}</div>` : ""}
             ${item.summary ? `<p class="entry-summary">${escapeHtml(item.summary)}</p>` : ""}
             ${tagsHtml}
           `;

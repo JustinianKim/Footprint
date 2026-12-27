@@ -87,7 +87,7 @@
   <script src="data.js?v=32"></script>
   <script src="travel-data.js?v=32"></script>
   <script src="languages-data.js?v=32"></script>
-  <script src="games-data.js?v=32"></script>
+  <script src="games-data.js?v=33"></script>
   <script>
     (function () {
       if (typeof MOVES_DATA !== "undefined" && Array.isArray(MOVES_DATA)) {
@@ -113,8 +113,8 @@
       if (typeof GAMES_DATA !== "undefined" && Array.isArray(GAMES_DATA)) {
         const el = document.getElementById("home-games-stat");
         if (el) {
-          const perfect = GAMES_DATA.filter((g) => g.isPerfect).length;
-          el.textContent = `클리어 ${GAMES_DATA.length}작 · 100% ${perfect}작`;
+          const series = new Set(GAMES_DATA.map((g) => g.series).filter(Boolean));
+          el.textContent = `클리어 ${GAMES_DATA.length}작 · ${series.size}개 분류`;
         }
       }
     })();

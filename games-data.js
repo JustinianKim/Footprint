@@ -1,59 +1,309 @@
 /**
- * 게임 클리어 기록 데이터 파일 (예시)
+ * 破關記 · 끝을 본 이야기들 — 게임 클리어 기록 데이터 파일
  *
- * 아래 내용을 본인의 실제 게임 클리어 기록에 맞게 수정해 주세요.
- * - platform: PC, PS5, Switch, Xbox 등 (상단 플랫폼 필터 버튼이 자동 생성됩니다)
- * - isPerfect: true로 설정하면 '100% / 플래티넘' 통계에 집계됩니다.
+ * - series: 상단 분류 필터 버튼 생성에 사용됩니다.
+ * - releaseYear: 원작 출시 연도
  */
 
 const GAMES_CONFIG = {
   title: "破關記 · 끝을 본 이야기들",
-  subtitle: "엔딩을 본 명작들과 플레이의 추억 (예시 데이터)"
+  subtitle: "1980년대 패미컴부터 현대의 명작까지, 엔딩을 본 게임들의 기록"
 };
 
 const GAMES_DATA = [
+  // ── 액션 · 어드벤처 ──
   {
     id: 1,
-    title: "젤다의 전설: 티어스 오브 더 킹덤",
-    platform: "Switch",
-    clearDate: "2023.08",
-    playtime: "115시간",
-    rating: "★★★★★",
-    isPerfect: false,
-    summary: "하늘·지상·지저를 넘나드는 압도적인 자유도와 조나우 기어 조합의 재미가 최고였던 작품.",
-    tags: ["오픈월드", "엔딩 클리어"]
+    title: "슈퍼 마리오브라더스",
+    originalTitle: "Super Mario Bros.",
+    series: "액션 · 어드벤처",
+    developer: "닌텐도",
+    releaseYear: "1985",
+    status: "클리어",
+    summary: "80년대 게임의 전설. 횡스크롤 플랫포머의 원형을 완성한 닌텐도의 대표작 클리어.",
+    tags: ["플랫포머", "패미컴", "80년대 고전"]
   },
   {
     id: 2,
-    title: "엘든 링 (Elden Ring)",
-    platform: "PC",
-    clearDate: "2024.02",
-    playtime: "98시간",
-    rating: "★★★★★",
-    isPerfect: true,
-    summary: "수많은 트라이 끝에 모든 주요 보스를 격파하고 도전과제 100%까지 달성.",
-    tags: ["소울라이크", "도전과제 100%"]
+    title: "젤다의 전설 브레스 오브 더 와일드",
+    originalTitle: "The Legend of Zelda: Breath of the Wild",
+    series: "액션 · 어드벤처",
+    developer: "닌텐도",
+    releaseYear: "2017",
+    status: "클리어",
+    summary: "광활한 하이랄 대지를 자유롭게 탐험하며 오픈월드의 기준을 새로 쓴 명작 클리어.",
+    tags: ["오픈월드", "Nintendo Switch", "액션 어드벤처"]
   },
   {
     id: 3,
-    title: "발더스 게이트 3",
-    platform: "PC",
-    clearDate: "2024.11",
-    playtime: "140시간",
-    rating: "★★★★★",
-    isPerfect: false,
-    summary: "매 순간 선택에 따라 달라지는 스토리와 동료들과의 서사가 깊게 남았던 RPG.",
-    tags: ["CRPG", "스토리 명작"]
+    title: "젤다의 전설 티어스 오브 더 킹덤",
+    originalTitle: "The Legend of Zelda: Tears of the Kingdom",
+    series: "액션 · 어드벤처",
+    developer: "닌텐도",
+    releaseYear: "2023",
+    status: "클리어",
+    summary: "하늘·지상·지저를 넘나드는 압도적 스케일과 울트라핸드 조합의 재미를 끝까지 완주.",
+    tags: ["오픈월드", "Nintendo Switch", "액션 어드벤처"]
   },
   {
     id: 4,
-    title: "아스트로 봇 (ASTRO BOT)",
-    platform: "PS5",
-    clearDate: "2025.01",
-    playtime: "18시간",
-    rating: "★★★★☆",
-    isPerfect: true,
-    summary: "듀얼센스 진동을 가장 잘 활용한 유쾌한 플랫포머. 플래티넘 트로피 획득.",
-    tags: ["플랫포머", "플래티넘"]
+    title: "세키로: 섀도우 다이 트와이스",
+    originalTitle: "Sekiro: Shadows Die Twice",
+    series: "액션 · 어드벤처",
+    developer: "프롬 소프트웨어",
+    releaseYear: "2019",
+    status: "클리어",
+    summary: "칼과 칼이 부딪히는 팽팽한 패링(튕겨내기) 액션의 정점을 돌파하며 엔딩 클리어.",
+    tags: ["액션", "패링", "고난이도"]
+  },
+  {
+    id: 5,
+    title: "스텔라 블레이드",
+    originalTitle: "Stellar Blade",
+    series: "액션 · 어드벤처",
+    developer: "시프트업",
+    releaseYear: "2024",
+    status: "클리어",
+    summary: "스타일리시한 전투와 묵직한 타격감, 매력적인 사운드트랙이 돋보인 액션 어드벤처 클리어.",
+    tags: ["액션 어드벤처", "PS5", "시프트업"]
+  },
+
+  // ── 삼국지 · 영걸전 ──
+  {
+    id: 6,
+    title: "삼국지 IV",
+    originalTitle: "三國志 IV",
+    series: "삼국지 · 영걸전",
+    developer: "코에이",
+    releaseYear: "1994",
+    status: "클리어",
+    summary: "특수능력 시스템과 웅장한 공성전으로 90년대 PC방을 풍미했던 고전 전략 명작 클리어.",
+    tags: ["역사 시뮬레이션", "코에이", "천하통일"]
+  },
+  {
+    id: 7,
+    title: "삼국지 V",
+    originalTitle: "三國志 V",
+    series: "삼국지 · 영걸전",
+    developer: "코에이",
+    releaseYear: "1995",
+    status: "클리어",
+    summary: "명성 시스템, 진형 전투, 그리고 불후의 명곡 OST로 사랑받은 삼국지 시리즈 대표작 클리어.",
+    tags: ["역사 시뮬레이션", "코에이", "천하통일"]
+  },
+  {
+    id: 8,
+    title: "삼국지 VII",
+    originalTitle: "三國志 VII",
+    series: "삼국지 · 영걸전",
+    developer: "코에이",
+    releaseYear: "2000",
+    status: "클리어",
+    summary: "군주뿐 아니라 재야·일반 장수로도 플레이할 수 있는 장수제의 문을 연 작품 클리어.",
+    tags: ["장수제", "코에이", "역사 시뮬레이션"]
+  },
+  {
+    id: 9,
+    title: "삼국지 VIII",
+    originalTitle: "三國志 VIII",
+    series: "삼국지 · 영걸전",
+    developer: "코에이",
+    releaseYear: "2001",
+    status: "클리어",
+    summary: "풍부한 전 연대 시나리오와 결혼·의형제·방랑군 시스템이 돋보인 장수제 명작 클리어.",
+    tags: ["장수제", "코에이", "역사 시뮬레이션"]
+  },
+  {
+    id: 10,
+    title: "삼국지 X",
+    originalTitle: "三國志 X",
+    series: "삼국지 · 영걸전",
+    developer: "코에이",
+    releaseYear: "2004",
+    status: "클리어",
+    summary: "자유도 높은 장수제와 설전·전역 전투를 결합해 깊은 몰입감을 준 작품 클리어.",
+    tags: ["장수제", "코에이", "역사 시뮬레이션"]
+  },
+  {
+    id: 11,
+    title: "삼국지 13",
+    originalTitle: "三國志 13",
+    series: "삼국지 · 영걸전",
+    developer: "코에이 테크모",
+    releaseYear: "2016",
+    status: "클리어",
+    summary: "시리즈 30주년 기념작. 인연(반) 시스템과 실시간 부대 지휘로 완성한 장수제 클리어.",
+    tags: ["장수제", "코에이 테크모", "역사 시뮬레이션"]
+  },
+  {
+    id: 12,
+    title: "삼국지 영걸전",
+    originalTitle: "三國志英傑傳",
+    series: "삼국지 · 영걸전",
+    developer: "코에이",
+    releaseYear: "1995",
+    status: "클리어",
+    summary: "유비의 일대기를 따라가며 턴제 SRPG의 정수를 보여준 영걸전 시리즈의 효시 클리어.",
+    tags: ["SRPG", "영걸전 시리즈", "유비"]
+  },
+  {
+    id: 13,
+    title: "삼국지 공명전",
+    originalTitle: "三國志孔明傳",
+    series: "삼국지 · 영걸전",
+    developer: "코에이",
+    releaseYear: "1996",
+    status: "클리어",
+    summary: "제갈량의 시선으로 삼고초려부터 오장원, 그리고 가상 북벌까지 써 내려간 SRPG 클리어.",
+    tags: ["SRPG", "영걸전 시리즈", "제갈량"]
+  },
+  {
+    id: 14,
+    title: "삼국지 조조전",
+    originalTitle: "三國志曹操傳",
+    series: "삼국지 · 영걸전",
+    developer: "코에이",
+    releaseYear: "1998",
+    status: "클리어",
+    summary: "사실 모드와 가상 모드의 절묘한 분기, 완성도 높은 전투 밸런스를 자랑하는 불후의 SRPG 클리어.",
+    tags: ["SRPG", "영걸전 시리즈", "조조"]
+  },
+
+  // ── 노부나가의 야망 · 징기스칸 ──
+  {
+    id: 15,
+    title: "노부나가의 야망: 천상기",
+    originalTitle: "信長の野望·天翔記",
+    series: "노부나가의 야망 · 징기스칸",
+    developer: "코에이",
+    releaseYear: "1994",
+    status: "클리어",
+    summary: "전국시대 다국 동시 전투와 장수 육성 시스템으로 높은 완성도를 인정받은 고전 명작 클리어.",
+    tags: ["역사 시뮬레이션", "코에이", "전국시대"]
+  },
+  {
+    id: 16,
+    title: "노부나가의 야망: 장성록",
+    originalTitle: "信長の野望·将星録",
+    series: "노부나가의 야망 · 징기스칸",
+    developer: "코에이",
+    releaseYear: "1997",
+    status: "클리어",
+    summary: "일본 열도 한 장의 맵 위에서 직접 성을 쌓고 땅을 개간하는 箱庭(모형정원) 내정의 명작 클리어.",
+    tags: ["역사 시뮬레이션", "코에이", "모형정원 내정"]
+  },
+  {
+    id: 17,
+    title: "노부나가의 야망: 창조",
+    originalTitle: "信長の野望·創造",
+    series: "노부나가의 야망 · 징기스칸",
+    developer: "코에이 테크모",
+    releaseYear: "2013",
+    status: "클리어",
+    summary: "시리즈 30주년 기념작. 전국전(역사 이벤트)과 광활한 3D 전국 지도로 천하통일 달성.",
+    tags: ["역사 시뮬레이션", "코에이 테크모", "천하통일"]
+  },
+  {
+    id: 18,
+    title: "푸른 늑대와 흰 암사슴: 원조비사",
+    originalTitle: "蒼き狼と白き牝鹿·元朝秘史",
+    series: "노부나가의 야망 · 징기스칸",
+    developer: "코에이",
+    releaseYear: "1992",
+    status: "클리어",
+    summary: "유라시아 대륙을 무대로 몽골 제국과 세계 제패를 겨루는 대서사 전략 게임 클리어.",
+    tags: ["역사 시뮬레이션", "코에이", "유라시아"]
+  },
+  {
+    id: 19,
+    title: "징기스칸: 푸른 늑대와 흰 암사슴 IV",
+    originalTitle: "チンギスハーン·蒼き狼と白き牝鹿 IV",
+    series: "노부나가의 야망 · 징기스칸",
+    developer: "코에이",
+    releaseYear: "1998",
+    status: "클리어",
+    summary: "문화권별 특색과 교역·도시 건설, 세계 정복의 스케일을 집대성한 시리즈 최종작 클리어.",
+    tags: ["역사 시뮬레이션", "코에이", "세계정복"]
+  },
+
+  // ── 대항해시대 ──
+  {
+    id: 20,
+    title: "대항해시대 II",
+    originalTitle: "大航海時代 II",
+    series: "대항해시대",
+    developer: "코에이",
+    releaseYear: "1993",
+    status: "클리어",
+    summary: "6인의 주인공과 칸노 요코의 명곡, 그리고 7대양을 누비는 낭만으로 기억되는 불후의 명작 클리어.",
+    tags: ["해양 모험", "교역·탐험", "코에이"]
+  },
+  {
+    id: 21,
+    title: "대항해시대 III: 코스타 델 솔",
+    originalTitle: "大航海時代 III Costa del Sol",
+    series: "대항해시대",
+    developer: "코에이",
+    releaseYear: "1996",
+    status: "클리어",
+    summary: "도서관 단서 추리와 역사적 대발견에 집중한 높은 자유도의 탐험 시뮬레이션 클리어.",
+    tags: ["해양 모험", "발견물 탐험", "코에이"]
+  },
+  {
+    id: 22,
+    title: "대항해시대 IV: 포르토 에스타도",
+    originalTitle: "大航海時代 IV PORTO ESTADO",
+    series: "대항해시대",
+    developer: "코에이",
+    releaseYear: "1999",
+    status: "클리어",
+    summary: "7대양의 패자의 증표를 모아 바다의 제패를 이루는 시리즈의 화려한 정점 클리어.",
+    tags: ["해양 모험", "패자의 증표", "코에이"]
+  },
+
+  // ── 역전재판 전 시리즈 ──
+  {
+    id: 23,
+    title: "역전재판 123 나루호도 셀렉션",
+    originalTitle: "역전재판: 소생하는 역전 · 역전재판 2 · 역전재판 3",
+    series: "역전재판",
+    developer: "캡콤",
+    releaseYear: "2001~2004",
+    status: "전편 클리어",
+    summary: "나루호도 류이치의 법정 3부작 전편 클리어. 절체절명의 위기를 뒤집는 '이의 있음!'의 쾌감.",
+    tags: ["법정 추리", "어드벤처", "캡콤"]
+  },
+  {
+    id: 24,
+    title: "역전재판 456 오도로키 셀렉션",
+    originalTitle: "역전재판 4 · 역전재판 5 · 역전재판 6",
+    series: "역전재판",
+    developer: "캡콤",
+    releaseYear: "2007~2016",
+    status: "전편 클리어",
+    summary: "오도로키 호스케의 성장과 나루호도 법률사무소의 새로운 법정 서사 3부작 전편 클리어.",
+    tags: ["법정 추리", "어드벤처", "캡콤"]
+  },
+  {
+    id: 25,
+    title: "역전검사 1&2 미츠루기 셀렉션",
+    originalTitle: "역전검사 · 역전검사 2",
+    series: "역전재판",
+    developer: "캡콤",
+    releaseYear: "2009~2011",
+    status: "전편 클리어",
+    summary: "천재 검사 미츠루기 레이지의 시점에서 사건 현장을 직접 수사하고 논리를 엮는 스핀오프 2부작 클리어.",
+    tags: ["추리 수사", "로직 체스", "캡콤"]
+  },
+  {
+    id: 26,
+    title: "대역전재판 1&2 -나루호도 류노스케의 모험과 각오-",
+    originalTitle: "大逆転裁判 1&2",
+    series: "역전재판",
+    developer: "캡콤",
+    releaseYear: "2015~2017",
+    status: "전편 클리어",
+    summary: "19세기 말 런던을 배경으로 셜록 홈즈와 함께 펼치는 공동 추리와 장대한 복선 회수 2부작 클리어.",
+    tags: ["법정 추리", "셜록 홈즈", "캡콤"]
   }
 ];
