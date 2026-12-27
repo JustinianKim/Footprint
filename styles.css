@@ -377,6 +377,21 @@ body {
   filter: sepia(0.28) contrast(0.96) brightness(0.98);
 }
 
+/* Flowing dashed route animation */
+@keyframes flowDash {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+.flowing-line {
+  animation: flowDash 1.15s linear infinite;
+}
+
+.arrow-marker {
+  pointer-events: none;
+}
+
 /* Custom Seal Leaflet Marker */
 .custom-pin {
   background: var(--ink);

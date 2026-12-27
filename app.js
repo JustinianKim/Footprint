@@ -62,18 +62,81 @@
     }
   });
 
-  // 3. 이동 경로 선(Polyline) 그리기
+  // 3. 이동 경로 곡선 + 흐르는 점선 + 방향 화살표 그리기
   const latLngs = moves.map((m) => [m.lat, m.lng]);
   let pathBounds = null;
 
+  function buildCurvePoints(p1, p2, bowFactor = 0.16, steps = 22) {
+    const lat1 = p1[0], lng1 = p1[1];
+    const lat2 = p2[0], lng2 = p2[1];
+    const dLat = lat2 - lat1;
+    const dLng = lng2 - lng1;
+    const dist = Math.hypot(dLat, dLng);
+    if (dist < 0.0005) return [p1, p2];
+
+    const midLat = (lat1 + lat2) / 2;
+    const midLng = (lng1 + lng2) / 2;
+    const ctrlLat = midLat - dLng * bowFactor;
+    const ctrlLng = midLng + dLat * bowFactor;
+
+    const pts = [];
+    for (let i = 0; i <= steps; i++) {
+      const t = i / steps;
+      const u = 1 - t;
+      pts.push([
+        u * u * lat1 + 2 * u * t * ctrlLat + t * t * lat2,
+        u * u * lng1 + 2 * u * t * ctrlLng + t * t * lng2
+      ]);
+    }
+    return pts;
+  }
+
+  function calcAngleDeg(p1, p2) {
+    const cosLat = Math.cos(((p1[0] + p2[0]) / 2) * Math.PI / 180);
+    const dx = (p2[1] - p1[1]) * cosLat;
+    const dy = p2[0] - p1[0];
+    return (Math.atan2(dx, dy) * 180) / Math.PI;
+  }
+
+  function createArrowIcon(angleDeg, color) {
+    const size = 16;
+    return L.divIcon({
+      className: "arrow-marker",
+      html: `<svg width="${size}" height="${size}" viewBox="0 0 20 20" style="transform: rotate(${angleDeg}deg); display:block;">
+        <polygon points="10,2 17,17 10,13 3,17" fill="${color}" stroke="#f4ebd7" stroke-width="1.3"/>
+      </svg>`,
+      iconSize: [size, size],
+      iconAnchor: [size / 2, size / 2]
+    });
+  }
+
   if (latLngs.length > 1) {
-    const routeLine = L.polyline(latLngs, {
-      color: "#9a2424",
-      weight: 2.5,
-      opacity: 0.78,
-      dashArray: "7, 6"
-    }).addTo(map);
-    pathBounds = routeLine.getBounds();
+    const allCurvePts = [];
+    for (let i = 0; i < moves.length - 1; i++) {
+      const p1 = [moves[i].lat, moves[i].lng];
+      const p2 = [moves[i + 1].lat, moves[i + 1].lng];
+      const dist = Math.hypot(p2[0] - p1[0], p2[1] - p1[1]);
+      const pts = buildCurvePoints(p1, p2, 0.16, 22);
+      allCurvePts.push(...pts);
+
+      L.polyline(pts, {
+        color: "#9a2424",
+        weight: 2.5,
+        opacity: 0.8,
+        dashArray: "8, 6",
+        className: "flowing-line"
+      }).addTo(map);
+
+      if (dist > 0.012) {
+        const midIdx = Math.floor(pts.length / 2);
+        const angle = calcAngleDeg(pts[Math.max(0, midIdx - 1)], pts[Math.min(pts.length - 1, midIdx + 1)]);
+        L.marker(pts[midIdx], {
+          icon: createArrowIcon(angle, "#9a2424"),
+          interactive: false
+        }).addTo(map);
+      }
+    }
+    pathBounds = L.latLngBounds(allCurvePts);
   } else if (latLngs.length === 1) {
     pathBounds = L.latLngBounds(latLngs);
   }
