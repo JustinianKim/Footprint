@@ -592,7 +592,7 @@ function loadData() {
 
 async function loadDefaultFamilyJson() {
     try {
-        const res = await fetch(encodeURI('./김민성.json'));
+        const res = await fetch('./family-data.json');
         if (!res.ok) return;
         const data = await res.json();
         if (!data || !Array.isArray(data.people)) return;

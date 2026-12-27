@@ -1,0 +1,393 @@
+/* Custom Styles for Family Tree Editor */
+
+:root {
+    --card-w: 300px;
+    --card-h-min: 70px; /* Reduced to allow shrinking */
+    --spouse-line: #f472b6; /* Pink-400 */
+    --child-line: #3b82f6;  /* Blue-500 */
+}
+
+body {
+    user-select: none;
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, 'Helvetica Neue', 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+    font-size: 16px; /* Base font size restore */
+}
+
+/* Tree Container & Pan/Zoom */
+#treeContainer {
+    transform-origin: 0 0;
+    will-change: transform;
+    z-index: 10;
+}
+
+#canvas {
+    z-index: 5;
+}
+
+/* Person Card Styling */
+.person-card {
+    position: absolute;
+    width: var(--card-w);
+    min-height: var(--card-h-min);
+    height: auto; /* Allow height to grow/shrink based on content */
+    background: #1e293b;
+    border: 3px solid #334155;
+    border-radius: 1rem;
+    padding: 1rem;
+    cursor: grab;
+    transition: box-shadow 0.2s, border-color 0.2s, transform 0.1s;
+    user-select: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start; /* Align content to top */
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+}
+
+.person-card.animating {
+    transition: left 0.4s cubic-bezier(0.25, 0.1, 0.25, 1.0), 
+                top 0.4s cubic-bezier(0.25, 0.1, 0.25, 1.0),
+                transform 0.1s ease-out, 
+                box-shadow 0.2s ease, 
+                border-color 0.2s ease;
+}
+
+.person-card:hover {
+    border-color: #475569;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.4), 0 10px 10px -5px rgba(0, 0, 0, 0.3);
+}
+
+.person-card.selected {
+    border-color: #facc15;
+    box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.4), 0 20px 25px -5px rgba(0, 0, 0, 0.4);
+    background-color: #1e293b;
+}
+
+.person-card.searching {
+    border-color: #10b981; /* Emerald-500 */
+    box-shadow: 0 0 20px 5px rgba(16, 185, 129, 0.4);
+    z-index: 30;
+}
+
+.person-card.search-focus {
+    border-color: #facc15; /* Yellow-400 */
+    box-shadow: 0 0 25px 8px rgba(250, 204, 21, 0.6);
+    z-index: 40;
+    transform: scale(1.05);
+}
+
+.card-header {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.125rem;
+}
+
+.bon-gwan-text {
+    font-size: 0.875rem;
+    color: #64748b;
+    font-weight: 500;
+}
+
+.person-card .gender-icon {
+    position: static;
+    width: 1rem;
+    height: 1rem;
+    opacity: 0.5;
+}
+
+.notes-indicator {
+    position: absolute;
+    bottom: 1rem;
+    right: 1rem;
+    color: #64748b;
+    opacity: 0.7;
+}
+
+.person-card.male {
+    border-left: 8px solid #3b82f6;
+}
+
+.person-card.female {
+    border-left: 8px solid #f472b6;
+}
+
+.person-name {
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: #f1f5f9;
+}
+
+.person-info {
+    font-size: 0.875rem;
+    color: #94a3b8;
+    line-height: 1.5;
+}
+
+.line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3; /* Increased for address wrapping */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Relationships */
+.spouse-line {
+    stroke: var(--spouse-line);
+    stroke-width: 3.5;
+    fill: none;
+    stroke-dasharray: 0;
+    pointer-events: stroke;
+    transition: all 0.4s ease;
+}
+
+.spouse-line.divorced {
+    stroke-dasharray: 8, 5;
+    stroke-opacity: 0.6;
+}
+
+.child-line {
+    stroke: var(--child-line);
+    stroke-width: 3.5;
+    fill: none;
+    pointer-events: stroke;
+}
+
+
+.wedding-date-text {
+    fill: #f472b6; /* Pink-400 */
+    font-size: 14px;
+    font-weight: 600;
+    pointer-events: none;
+    user-select: none;
+}
+
+/* Animation for Modal */
+@keyframes modal-in {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+#personModal:not(.hidden) > div {
+    animation: modal-in 0.2s ease-out;
+}
+
+/* Scrollbar Customization */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0f172a;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #334155;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #475569;
+}
+
+/* Smart Guide Line */
+.guide-line {
+    stroke: #10b981; /* Emerald-500 */
+    stroke-width: 1.5;
+    stroke-dasharray: 4 4;
+    pointer-events: none;
+    shape-rendering: crispEdges;
+}
+
+.guide-point {
+    fill: #10b981;
+    r: 3;
+}
+
+/* Searchable Select Styling */
+.searchable-select {
+    position: relative;
+    width: 100%;
+}
+
+.select-trigger {
+    width: 100%;
+    background-color: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 0.875rem;
+    min-height: 38px;
+}
+
+.select-trigger:hover {
+    border-color: #475569;
+}
+
+.select-trigger.active {
+    border-color: #facc15;
+    box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.4);
+}
+
+.select-dropdown {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    width: 100%;
+    background-color: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 0.75rem;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+    z-index: 150;
+    max-height: 250px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.select-search-container {
+    padding: 0.75rem;
+    border-bottom: 1px solid #334155;
+    background-color: #1e293b;
+}
+
+.select-search-input {
+    width: 100%;
+    background-color: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 0.375rem;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+    color: #f1f5f9;
+    outline: none;
+}
+
+.select-search-input:focus {
+    border-color: #facc15;
+}
+
+.select-options-list {
+    overflow-y: auto;
+    flex: 1;
+}
+
+.select-option {
+    padding: 0.625rem 1rem;
+    cursor: pointer;
+    font-size: 0.875rem;
+    color: #cbd5e1;
+    transition: background-color 0.1s;
+}
+
+.select-option:hover {
+    background-color: #334155;
+    color: #f1f5f9;
+}
+
+.select-option.selected {
+    background-color: #facc15;
+    color: #0f172a;
+}
+
+.select-option.no-results {
+    color: #64748b;
+    font-style: italic;
+    cursor: default;
+    padding: 0.875rem 1.25rem;
+}
+
+.select-option.no-results:hover {
+    background-color: transparent;
+}
+
+/* Person Selection Mode */
+.selection-mode-active #personModal {
+    opacity: 0.15;
+    pointer-events: none;
+    transition: opacity 0.3s;
+}
+
+.selection-mode-active .person-card:not(.selected) {
+    cursor: crosshair;
+    border-color: #facc15;
+    animation: pulse-border 1.5s infinite;
+}
+
+.selection-overlay {
+    position: fixed;
+    top: 1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #facc15;
+    color: #0f172a;
+    padding: 0.75rem 1.5rem;
+    border-radius: 9999px;
+    font-weight: 600;
+    box-shadow: 0 10px 25px -5px rgba(250, 204, 21, 0.5);
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    animation: slide-down 0.3s ease-out;
+}
+
+@keyframes pulse-border {
+    0% { box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.4); }
+    70% { box-shadow: 0 0 0 10px rgba(250, 204, 21, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(250, 204, 21, 0); }
+}
+
+@keyframes slide-down {
+    from { transform: translate(-50%, -20px); opacity: 0; }
+    to { transform: translate(-50%, 0); opacity: 1; }
+}
+
+/* Legend Animations */
+@keyframes slide-in-left {
+    from { transform: translateX(-1rem); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+.animate-in {
+    animation-duration: 200ms;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    animation-fill-mode: forwards;
+}
+
+.fade-in {
+    animation-name: fade-in;
+}
+
+@keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.slide-in-from-left-2 {
+    animation-name: slide-in-left;
+}
+
+#legendBox:not(.hidden) {
+    display: block;
+}
+
+.select-target-btn {
+    padding: 0.25rem 0.5rem;
+    background-color: #334155;
+    border-radius: 0.375rem;
+    color: #94a3b8;
+    transition: all 0.2s;
+}
+
+.select-target-btn:hover {
+    background-color: #475569;
+    color: #f1f5f9;
+}

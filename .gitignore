@@ -1,0 +1,7 @@
+# Local sensitive data folder
++가계도/
+자료/
+
+# OS files
+.DS_Store
+Thumbs.db
