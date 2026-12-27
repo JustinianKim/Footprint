@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>靑雲浮生記 — 8가지 테마 미리보기</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="preview.css?v=1" />
+</head>
+<body>
+  <!-- 상단 고정 테마 선택 바 -->
+  <nav class="switcher-bar" aria-label="테마 선택기">
+    <div class="switcher-top">
+      <div class="switcher-title">
+        <a href="index.html" class="back-home-link">← 현재 사이트로</a>
+        <strong>靑雲浮生記 테마 샘플 (8종)</strong>
+        <span class="switcher-desc" id="theme-desc">숫자키 1~8 또는 아래 버튼으로 스타일을 비교해 보세요.</span>
+      </div>
+    </div>
+    <div class="theme-tabs" id="theme-tabs">
+      <button type="button" class="theme-tab active" data-theme="theme-joseon">1. 조선 고서 · 한지</button>
+      <button type="button" class="theme-tab" data-theme="theme-classic-book">2. 근대 양장 문고본</button>
+      <button type="button" class="theme-tab" data-theme="theme-win31">3. Windows 3.1</button>
+      <button type="button" class="theme-tab" data-theme="theme-win95">4. Windows 95 / 98</button>
+      <button type="button" class="theme-tab" data-theme="theme-dos">5. PC통신 · MS-DOS</button>
+      <button type="button" class="theme-tab" data-theme="theme-mac">6. 초기 매킨토시 (1-bit)</button>
+      <button type="button" class="theme-tab" data-theme="theme-manuscript">7. 200자 원고지</button>
+      <button type="button" class="theme-tab" data-theme="theme-web90s">8. 90년대 HTML 3.2</button>
+    </div>
+  </nav>
+
+  <!-- 테마 미리보기 영역 -->
+  <div class="stage-viewport theme-joseon" id="stage-viewport">
+    <!-- Mac System 6/7 전용 상단 메뉴바 -->
+    <div class="only-mac mac-menubar" aria-hidden="true">
+      <span></span>
+      <span>파일</span>
+      <span>편집</span>
+      <span>보기</span>
+      <span>특별</span>
+      <span style="margin-left:auto;">靑雲浮生記</span>
+    </div>
+
+    <div class="stage-shell">
+      <!-- Windows 3.1 전용 타이틀바 & 메뉴바 -->
+      <div class="win31-chrome">
+        <div class="only-win31 win31-titlebar" aria-hidden="true">
+          <span class="win31-btn">―</span>
+          <span>靑雲浮生記 - [CHEONGUN.EXE]</span>
+          <div>
+            <span class="win31-btn win31-btn-r">▼</span><span class="win31-btn win31-btn-r">▲</span>
+          </div>
+        </div>
+        <div class="only-win31 win31-menubar" aria-hidden="true">
+          <span>파일(<u>F</u>)</span>
+          <span>편집(<u>E</u>)</span>
+          <span>보기(<u>V</u>)</span>
+          <span>창(<u>W</u>)</span>
+          <span>도움말(<u>H</u>)</span>
+        </div>
+
+        <!-- Windows 95/98 전용 타이틀바 & 주소창 -->
+        <div class="only-win95 win95-titlebar" aria-hidden="true">
+          <span>📁 靑雲浮生記 — 탐색기</span>
+          <div class="win95-ctrl-group">
+            <span class="win95-ctrl">_</span>
+            <span class="win95-ctrl">□</span>
+            <span class="win95-ctrl">×</span>
+          </div>
+        </div>
+        <div class="only-win95 win95-addressbar" aria-hidden="true">
+          <span>주소(D):</span>
+          <span class="win95-address-input">C:\靑雲浮生記\index.html</span>
+        </div>
+
+        <!-- Mac System 6/7 전용 핀스트라이프 타이틀바 -->
+        <div class="only-mac mac-titlebar" aria-hidden="true">
+          <span class="mac-closebox"></span>
+          <span class="mac-title-text">靑雲浮生記 (1985~)</span>
+        </div>
+
+        <!-- 실제 콘텐츠 스테이지 -->
+        <div class="stage-inner">
+          <!-- PC통신/DOS 전용 상단 바 -->
+          <div class="only-dos dos-topbar" aria-hidden="true">
+            <span>[하이텔] 靑雲浮生記 개인자료실 (GO CHEONGUN)</span>
+            <span>1985.03.02 ~ 2026</span>
+          </div>
+
+          <!-- 200자 원고지 전용 상단 표기 -->
+          <div class="only-manuscript manuscript-top" aria-hidden="true">
+            <span>200자 원고지 · 제 1 매</span>
+            <span>작성: 靑雲</span>
+          </div>
+
+          <!-- 90년대 웹 전용 배너 -->
+          <div class="only-web90s web90s-banner" aria-hidden="true">
+            ★ 靑雲浮生記 홈페이지에 오신 것을 환영합니다 ★ (1985.03.02 ~ 현재)
+          </div>
+
+          <!-- 메인 헤더 -->
+          <header class="p-header">
+            <div>
+              <div class="p-kicker">靑雲 · PERSONAL LIFE ARCHIVE</div>
+              <h1 class="p-title">靑雲浮生記</h1>
+              <div class="only-book book-ornament" aria-hidden="true">— ❦ —</div>
+              <p class="p-sub">청운부생기 — 1985년 3월 2일부터 지금까지, 머물렀던 공간과 길 위의 기억, 배움과 취미의 기록.</p>
+            </div>
+            <!-- 조선 고서 전용 붉은 낙관 -->
+            <div class="only-joseon joseon-seal" aria-hidden="true">
+              <span>靑</span><span>之</span>
+              <span>雲</span><span>印</span>
+            </div>
+          </header>
+
+          <!-- 4개 챕터 메뉴 미리보기 -->
+          <section class="p-grid" aria-label="챕터 메뉴 샘플">
+            <article class="p-card">
+              <div class="p-card-vol">卷之一 · [1]</div>
+              <h2>桑梓記 <span class="p-card-kr">· 머물렀던 자리들</span></h2>
+              <p>태어나서 지금까지 살았던 집과 동네, 이동 경로를 타임라인과 지도로 한눈에 봅니다.</p>
+              <div class="p-card-foot">
+                <span id="pv-moves-stat">머문 곳 29곳 · 이사 28회</span>
+                <span class="p-cta">열어보기 →</span>
+              </div>
+            </article>
+
+            <article class="p-card">
+              <div class="p-card-vol">卷之二 · [2]</div>
+              <h2>浪遊記 <span class="p-card-kr">· 바다 건너 닿은 곳</span></h2>
+              <p>세계 지도 위에 남긴 해외 여행지, 방문 국가, 그리고 여행지별 기억을 정리합니다.</p>
+              <div class="p-card-foot">
+                <span>방문 국가 3개국 · 여행 3회</span>
+                <span class="p-cta">열어보기 →</span>
+              </div>
+            </article>
+
+            <article class="p-card">
+              <div class="p-card-vol">卷之三 · [3]</div>
+              <h2>問字記 <span class="p-card-kr">· 익혀온 말과 글</span></h2>
+              <p>배워온 외국어, 취득한 어학 자격증, 그리고 꾸준히 쌓아온 공부의 흔적을 모았습니다.</p>
+              <div class="p-card-foot">
+                <span>학습 언어 3개</span>
+                <span class="p-cta">열어보기 →</span>
+              </div>
+            </article>
+
+            <article class="p-card">
+              <div class="p-card-vol">卷之四 · [4]</div>
+              <h2>破關記 <span class="p-card-kr">· 끝을 본 이야기들</span></h2>
+              <p>엔딩을 본 명작 게임들과 플랫폼별 클리어 내역, 플레이 타임 및 한줄 평을 남깁니다.</p>
+              <div class="p-card-foot">
+                <span>클리어 4작 · 100% 2작</span>
+                <span class="p-cta">열어보기 →</span>
+              </div>
+            </article>
+          </section>
+
+          <!-- 桑梓記 타임라인 카드 스타일 미리보기 -->
+          <section aria-label="상재기 카드 스타일 샘플">
+            <div class="p-section-label">桑梓記 타임라인 카드 미리보기 (실제 기록 일부)</div>
+            <div class="p-timeline">
+              <article class="p-move">
+                <div class="p-move-period">01 · 1985.03 ~ 1986.04</div>
+                <h3>출생 — 서울 도봉구 도봉동</h3>
+                <div class="p-move-addr">서울특별시 도봉구 도봉동 560-11</div>
+              </article>
+
+              <article class="p-move">
+                <div class="p-move-period">16 · 2012.04 ~ 2012.09</div>
+                <h3>제주시 삼도이동 (탑동)</h3>
+                <div class="p-move-addr">제주특별자치도 제주시 탑동로 17</div>
+              </article>
+
+              <article class="p-move">
+                <div class="p-move-period">29 · 2026.08 ~ 현재</div>
+                <h3>현재의 집 — 인천 검단구 태평아파트</h3>
+                <div class="p-move-addr">인천광역시 검단구 독정로25번길 26-6, 103동</div>
+              </article>
+            </div>
+          </section>
+
+          <!-- PC통신/DOS 전용 프롬프트 -->
+          <div class="only-dos dos-prompt" aria-hidden="true">
+            선택 (1-4, T:초기화면, P:이전화면, X:종료) &gt;&gt;<span class="dos-cursor"></span>
+          </div>
+
+          <!-- 90년대 웹 전용 방문자 카운터 -->
+          <div class="only-web90s web90s-counter-wrap" aria-hidden="true">
+            당신은 <span class="web90s-counter">001985</span> 번째 방문자입니다.
+          </div>
+
+          <!-- 푸터 -->
+          <footer class="p-footer">
+            <span>靑雲浮生記 · Personal Life Archive (1985.03.02 ~ 현재)</span>
+          </footer>
+        </div>
+      </div>
+    </div>
+
+    <!-- Windows 95/98 전용 하단 작업표시줄 -->
+    <div class="only-win95 win95-taskbar" aria-hidden="true">
+      <div style="display:flex;align-items:center;">
+        <span class="win95-start">⊞ 시작</span>
+        <span class="win95-task-active">📁 靑雲浮生記 — 탐색기</span>
+      </div>
+      <span class="win95-tray">오후 1:10</span>
+    </div>
+  </div>
+
+  <script src="data.js?v=31"></script>
+  <script>
+    (function () {
+      const DESCRIPTIONS = {
+        "theme-joseon": "1. 조선 고서 · 한지 목판본 — 한지 질감, 사주쌍변 이중 테두리, 명조체와 붉은 낙관(靑雲之印).",
+        "theme-classic-book": "2. 근대 양장 문고본 — 크림색 종이, 고전 수필집 목차 레이아웃, 장식 구분선.",
+        "theme-win31": "3. Windows 3.1 — 1992년 프로그램 매니저 감성, 짙은 파란 타이틀바와 각진 3D 회색 창.",
+        "theme-win95": "4. Windows 95 / 98 — 탐색기 창, 입체 베벨 버튼, 하단 시작 메뉴 작업표시줄.",
+        "theme-dos": "5. PC통신 · MS-DOS — 하이텔·천리안 블루스크린, CRT 스캔라인, 깜빡이는 커서 프롬프트.",
+        "theme-mac": "6. 초기 매킨토시 (System 6/7) — 순수 흑백 1-bit 도트 패턴과 핀스트라이프 타이틀바.",
+        "theme-manuscript": "7. 200자 원고지 — 붉은 격자 원고지 배경, 만년필 명조체, 교정 밑줄 포인트.",
+        "theme-web90s": "8. 90년대 초기 웹 (HTML 3.2) — 파란 밑줄 링크, 3D 회색 버튼, 초록 디지털 방문자 카운터."
+      };
+
+      const viewport = document.getElementById("stage-viewport");
+      const descEl = document.getElementById("theme-desc");
+      const tabs = Array.from(document.querySelectorAll(".theme-tab"));
+
+      if (typeof MOVES_DATA !== "undefined" && Array.isArray(MOVES_DATA)) {
+        const statEl = document.getElementById("pv-moves-stat");
+        if (statEl) {
+          statEl.textContent = `머문 곳 ${MOVES_DATA.length}곳 · 이사 ${Math.max(0, MOVES_DATA.length - 1)}회`;
+        }
+      }
+
+      function applyTheme(themeName) {
+        tabs.forEach((btn) => {
+          const isMatch = btn.dataset.theme === themeName;
+          btn.classList.toggle("active", isMatch);
+        });
+        viewport.className = `stage-viewport ${themeName}`;
+        if (DESCRIPTIONS[themeName]) {
+          descEl.textContent = DESCRIPTIONS[themeName];
+        }
+        history.replaceState(null, "", `#${themeName}`);
+      }
+
+      tabs.forEach((btn) => {
+        btn.addEventListener("click", () => applyTheme(btn.dataset.theme));
+      });
+
+      window.addEventListener("keydown", (e) => {
+        const num = Number(e.key);
+        if (num >= 1 && num <= tabs.length) {
+          applyTheme(tabs[num - 1].dataset.theme);
+        }
+      });
+
+      const initialHash = window.location.hash.replace("#", "");
+      if (DESCRIPTIONS[initialHash]) {
+        applyTheme(initialHash);
+      } else {
+        applyTheme("theme-joseon");
+      }
+    })();
+  </script>
+</body>
+</html>
