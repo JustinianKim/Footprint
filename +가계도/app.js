@@ -586,6 +586,31 @@ function loadData() {
         state.history = [];
         state.redoStack = [];
         updateLanguageUI();
+        loadDefaultFamilyJson();
+    }
+}
+
+async function loadDefaultFamilyJson() {
+    try {
+        const res = await fetch(encodeURI('./김민성.json'));
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!data || !Array.isArray(data.people)) return;
+        state.people = data.people;
+        state.history = [];
+        state.redoStack = [];
+        if (data.lang) state.lang = data.lang;
+        if (data.options) {
+            state.options = { ...state.options, ...data.options };
+            updateOptionsUI();
+        }
+        updateLanguageUI();
+        render();
+        if (!loadViewportState()) {
+            centerTree();
+        }
+    } catch (e) {
+        // Fallback to SAMPLE_DATA when fetch is unavailable (e.g. file://)
     }
 }
 
