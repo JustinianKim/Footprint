@@ -68,10 +68,10 @@
 
   if (latLngs.length > 1) {
     const routeLine = L.polyline(latLngs, {
-      color: "#2b59c3",
-      weight: 3,
-      opacity: 0.7,
-      dashArray: "7, 7"
+      color: "#9a2424",
+      weight: 2.5,
+      opacity: 0.78,
+      dashArray: "7, 6"
     }).addTo(map);
     pathBounds = routeLine.getBounds();
   } else if (latLngs.length === 1) {

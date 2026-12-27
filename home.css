@@ -1,21 +1,16 @@
 :root {
-  --bg: #f6f4ef;
-  --surface: #ffffff;
-  --surface-muted: #f0ede6;
-  --text: #1f2421;
-  --text-muted: #626963;
-  --border: #e3dfd5;
-  --accent: #2b59c3;
-  --accent-soft: #e9effc;
-  --teal: #0f766e;
-  --teal-soft: #e6f4f1;
-  --amber: #b45309;
-  --amber-soft: #fef3c7;
-  --purple: #6d28d9;
-  --purple-soft: #ede9fe;
-  --shadow-sm: 0 2px 8px rgba(31, 36, 33, 0.05);
-  --shadow-md: 0 12px 30px rgba(31, 36, 33, 0.09);
-  --radius: 18px;
+  --hanji-outer: #e7dac0;
+  --hanji-page: #f4ebd7;
+  --hanji-card: rgba(255, 251, 241, 0.62);
+  --hanji-card-hover: rgba(255, 252, 244, 0.92);
+  --ink: #1e1812;
+  --ink-soft: #4e4132;
+  --ink-muted: #6c5d4a;
+  --ink-line: #2a221a;
+  --ink-line-soft: rgba(42, 34, 26, 0.28);
+  --seal-red: #9a2424;
+  --seal-red-soft: rgba(154, 36, 36, 0.08);
+  --pine: #2c5545;
 }
 
 * {
@@ -26,136 +21,164 @@
 
 body {
   min-height: 100vh;
-  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  line-height: 1.6;
+  font-family: "Noto Serif KR", "Batang", "바탕", Georgia, serif;
+  background:
+    radial-gradient(rgba(110, 86, 48, 0.065) 1px, transparent 0),
+    radial-gradient(rgba(84, 64, 34, 0.045) 1px, transparent 0),
+    linear-gradient(180deg, #ede2ca 0%, #e4d5b5 100%);
+  background-size: 18px 18px, 29px 29px, 100% 100%;
+  background-position: 0 0, 9px 11px, 0 0;
+  color: var(--ink);
+  line-height: 1.65;
+  display: flex;
+  flex-direction: column;
+  padding: 36px 20px 44px;
+}
+
+/* 사주쌍변 (Four-sided double woodblock border) */
+.book-frame {
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
+  background: var(--hanji-page);
+  border: 3px solid var(--ink-line);
+  padding: 6px;
+  box-shadow: 0 16px 40px rgba(32, 23, 12, 0.22);
+  flex: 1;
   display: flex;
   flex-direction: column;
 }
 
-.home-container {
-  width: 100%;
-  max-width: 980px;
-  margin: 0 auto;
-  padding: 64px 24px 48px;
+.book-inner {
+  border: 1px solid var(--ink-line);
+  padding: 40px 42px 32px;
   flex: 1;
+  display: flex;
+  flex-direction: column;
 }
 
+/* Header */
 .hero {
-  margin-bottom: 44px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  border-bottom: 2px solid var(--ink-line);
+  padding-bottom: 24px;
+  margin-bottom: 32px;
 }
 
 .hero-badge {
   display: inline-block;
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--accent);
-  background: var(--accent-soft);
-  padding: 5px 12px;
-  border-radius: 999px;
-  margin-bottom: 14px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  color: var(--ink-muted);
+  margin-bottom: 8px;
 }
 
 .hero h1 {
-  font-size: clamp(1.9rem, 4vw, 2.6rem);
-  font-weight: 800;
-  letter-spacing: -0.03em;
+  font-size: clamp(2.1rem, 4.5vw, 2.85rem);
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: var(--ink);
+  line-height: 1.25;
   margin-bottom: 10px;
 }
 
 .hero p {
-  font-size: 1.05rem;
-  color: var(--text-muted);
-  max-width: 600px;
+  font-size: 0.96rem;
+  color: var(--ink-soft);
+  max-width: 620px;
 }
 
+/* 붉은 낙관 (Red Seal Stamp) */
+.seal-stamp {
+  width: 64px;
+  height: 64px;
+  border: 2.5px solid var(--seal-red);
+  color: var(--seal-red);
+  background: rgba(154, 36, 36, 0.04);
+  font-family: "Gungsuh", "궁서", "Noto Serif KR", serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  place-items: center;
+  padding: 4px;
+  flex-shrink: 0;
+  transform: rotate(-3deg);
+  user-select: none;
+}
+
+/* 4 Chapter Cards */
 .menu-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
+  flex: 1;
 }
 
 .menu-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 26px;
+  background: var(--hanji-card);
+  border: 1px solid var(--ink-line);
+  padding: 24px 26px;
   text-decoration: none;
   color: inherit;
-  box-shadow: var(--shadow-sm);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  transition: background 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
 }
 
-.menu-card:hover:not(.is-disabled) {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-md);
-  border-color: #c5bfb2;
+.menu-card::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px solid var(--ink-line-soft);
+  pointer-events: none;
 }
 
-.menu-card.is-disabled {
-  opacity: 0.65;
-  cursor: default;
-  background: var(--surface-muted);
+.menu-card:hover {
+  background: var(--hanji-card-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(32, 23, 12, 0.12);
 }
 
-.card-icon {
-  width: 46px;
-  height: 46px;
-  border-radius: 12px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.4rem;
-  margin-bottom: 18px;
+.menu-card:hover .card-cta {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
-.icon-blue {
-  background: var(--accent-soft);
-  color: var(--accent);
-}
-
-.icon-teal {
-  background: var(--teal-soft);
-  color: var(--teal);
-}
-
-.icon-muted {
-  background: #e7e3da;
-  color: var(--text-muted);
-}
-
-.icon-amber {
-  background: var(--amber-soft);
-  color: var(--amber);
-}
-
-.icon-purple {
-  background: var(--purple-soft);
-  color: var(--purple);
+.chapter-vol {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--seal-red);
+  margin-bottom: 8px;
 }
 
 .menu-card h2 {
-  font-size: 1.25rem;
+  font-size: 1.38rem;
   font-weight: 700;
-  margin-bottom: 8px;
-  letter-spacing: -0.01em;
+  letter-spacing: 0.08em;
+  margin-bottom: 10px;
+  color: var(--ink);
 }
 
 .card-subtitle {
   font-size: 0.92rem;
-  font-weight: 500;
-  color: var(--text-muted);
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--ink-muted);
 }
 
 .menu-card p {
-  font-size: 0.92rem;
-  color: var(--text-muted);
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  line-height: 1.72;
   margin-bottom: 20px;
 }
 
@@ -164,42 +187,57 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding-top: 14px;
-  border-top: 1px solid var(--border);
-  font-size: 0.85rem;
+  padding-top: 12px;
+  border-top: 1px solid var(--ink-line-soft);
+  font-size: 0.84rem;
 }
 
 .card-stat {
-  color: var(--text-muted);
+  color: var(--ink-muted);
   font-weight: 600;
 }
 
 .card-cta {
   font-weight: 700;
-  color: var(--accent);
-}
-
-.menu-card.teal-theme .card-cta {
-  color: var(--teal);
-}
-
-.menu-card.amber-theme .card-cta {
-  color: var(--amber);
-}
-
-.menu-card.purple-theme .card-cta {
-  color: var(--purple);
+  color: var(--seal-red);
+  letter-spacing: 0.04em;
 }
 
 .home-footer {
-  text-align: center;
-  padding: 20px 24px 32px;
-  font-size: 0.82rem;
-  color: var(--text-muted);
+  margin-top: 30px;
+  padding-top: 16px;
+  border-top: 1px solid var(--ink-line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  color: var(--ink-muted);
 }
 
-@media (max-width: 600px) {
-  .home-container {
-    padding: 40px 16px 32px;
+@media (max-width: 720px) {
+  body {
+    padding: 16px 10px 28px;
+  }
+
+  .book-inner {
+    padding: 24px 18px 20px;
+  }
+
+  .hero {
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .seal-stamp {
+    width: 54px;
+    height: 54px;
+    font-size: 0.98rem;
+  }
+
+  .menu-grid {
+    grid-template-columns: 1fr;
   }
 }

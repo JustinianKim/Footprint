@@ -3,8 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>언어 학습 기록 — 김민성의 인생 기록</title>
-  <link rel="stylesheet" href="archive.css?v=15" />
+  <title>問字記 · 익혀온 말과 글 — 靑雲浮生記</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="archive.css?v=32" />
 </head>
 <body>
   <header class="top-header">
@@ -22,11 +28,13 @@
   </header>
 
   <main class="archive-container">
-    <div class="filter-bar" id="filter-bar"></div>
-    <section class="card-grid" id="card-grid" aria-label="언어 학습 목록"></section>
+    <div class="archive-inner">
+      <div class="filter-bar" id="filter-bar"></div>
+      <section class="card-grid" id="card-grid" aria-label="언어 학습 목록"></section>
+    </div>
   </main>
 
-  <script src="languages-data.js?v=17"></script>
+  <script src="languages-data.js?v=32"></script>
   <script>
     (function () {
       const items = Array.isArray(LANGUAGES_DATA) ? LANGUAGES_DATA : [];
