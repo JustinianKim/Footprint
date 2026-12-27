@@ -388,5 +388,233 @@ const GAMES_DATA = [
     status: "전편 클리어",
     summary: "오도로키 호스케의 성장과 나루호도 법률사무소의 새로운 법정 서사 3부작 전편 클리어.",
     tags: ["법정 추리", "어드벤처", "캡콤"]
+  },
+
+  // ── 패러독스 대전략 ──
+  {
+    id: 34,
+    title: "유로파 유니버설리스 II",
+    originalTitle: "Europa Universalis II",
+    series: "패러독스 대전략",
+    developer: "패러독스 엔터테인먼트",
+    releaseYear: "2001",
+    status: "플레이 완주",
+    summary: "1419년부터 1820년까지 근세 세계사를 무대로 외교와 식민 개척을 펼친 초기 패러독스 대전략 명작.",
+    tags: ["대전략", "근세사", "패러독스"]
+  },
+  {
+    id: 35,
+    title: "유로파 유니버설리스 IV",
+    originalTitle: "Europa Universalis IV",
+    series: "패러독스 대전략",
+    developer: "패러독스 디벨롭먼트 스튜디오",
+    releaseYear: "2013",
+    status: "플레이 완주",
+    summary: "전 세계 수백 개 국가로 대항해시대부터 나폴레옹 시대까지 역사를 새로 쓰는 대전략의 결정판.",
+    tags: ["대전략", "근세사", "패러독스"]
+  },
+  {
+    id: 36,
+    title: "빅토리아: 해가 지지 않는 제국",
+    originalTitle: "Victoria: An Empire Under the Sun",
+    series: "패러독스 대전략",
+    developer: "패러독스 엔터테인먼트",
+    releaseYear: "2003",
+    status: "플레이 완주",
+    summary: "산업혁명과 제국주의 시대, 인구(POP)와 경제·정치를 세밀하게 다룬 초대 빅토리아.",
+    tags: ["대전략", "19세기", "패러독스"]
+  },
+  {
+    id: 37,
+    title: "빅토리아 II",
+    originalTitle: "Victoria II",
+    series: "패러독스 대전략",
+    developer: "패러독스 디벨롭먼트 스튜디오",
+    releaseYear: "2010",
+    status: "플레이 완주",
+    summary: "세계 시장, 세력권, 산업화의 치열한 경쟁을 깊이 있게 구현한 빅토리아 시리즈의 인기작.",
+    tags: ["대전략", "산업혁명", "패러독스"]
+  },
+  {
+    id: 38,
+    title: "빅토리아 3",
+    originalTitle: "Victoria 3",
+    series: "패러독스 대전략",
+    developer: "패러독스 디벨롭먼트 스튜디오",
+    releaseYear: "2022",
+    status: "플레이 완주",
+    summary: "전면 개편된 경제·무역·정치 시스템으로 사회를 설계하는 최신 빅토리아 시리즈.",
+    tags: ["대전략", "경제·정치", "패러독스"]
+  },
+  {
+    id: 39,
+    title: "하츠 오브 아이언 IV",
+    originalTitle: "Hearts of Iron IV",
+    series: "패러독스 대전략",
+    developer: "패러독스 디벨롭먼트 스튜디오",
+    releaseYear: "2016",
+    status: "플레이 완주",
+    summary: "제2차 세계대전의 전선과 생산, 중점 트리를 지휘하는 현대 대전략 시뮬레이션의 대표작.",
+    tags: ["대전략", "제2차 세계대전", "패러독스"]
+  },
+
+  // ── 도시 건설 · 생활 시뮬레이션 ──
+  {
+    id: 40,
+    title: "심시티 2000",
+    originalTitle: "SimCity 2000",
+    series: "도시 · 생활 시뮬레이션",
+    developer: "맥시스",
+    releaseYear: "1993",
+    status: "플레이 완주",
+    summary: "아이소메트릭 쿼터뷰와 지하철·수도관 시스템으로 도시 건설 장르의 기틀을 세운 고전.",
+    tags: ["도시 건설", "맥시스", "90년대 고전"]
+  },
+  {
+    id: 41,
+    title: "심시티 3000",
+    originalTitle: "SimCity 3000",
+    series: "도시 · 생활 시뮬레이션",
+    developer: "맥시스",
+    releaseYear: "1999",
+    status: "플레이 완주",
+    summary: "재즈 선율과 세밀한 도심 그래픽, 이웃 도시 거래 시스템으로 사랑받은 심시티 대표작.",
+    tags: ["도시 건설", "맥시스", "재즈 OST"]
+  },
+  {
+    id: 42,
+    title: "시티즈: 스카이라인",
+    originalTitle: "Cities: Skylines",
+    series: "도시 · 생활 시뮬레이션",
+    developer: "콜로설 오더",
+    releaseYear: "2015",
+    status: "플레이 완주",
+    summary: "자유로운 도로 설계와 교통 흐름 관리로 현대 도시 건설 시뮬레이션의 왕좌를 이어받은 작품.",
+    tags: ["도시 건설", "교통 설계", "샌드박스"]
+  },
+  {
+    id: 43,
+    title: "심즈",
+    originalTitle: "The Sims",
+    series: "도시 · 생활 시뮬레이션",
+    developer: "맥시스",
+    releaseYear: "2000",
+    status: "플레이 완주",
+    summary: "가상 인물의 일상과 집 짓기를 처음 선보이며 전 세계를 사로잡은 인생 시뮬레이션의 시초.",
+    tags: ["인생 시뮬레이션", "맥시스", "하우징"]
+  },
+  {
+    id: 44,
+    title: "심즈 2",
+    originalTitle: "The Sims 2",
+    series: "도시 · 생활 시뮬레이션",
+    developer: "맥시스",
+    releaseYear: "2004",
+    status: "플레이 완주",
+    summary: "3D 그래픽 전환과 세대 계승, 유전·열망 시스템을 도입한 심즈 시리즈의 황금기.",
+    tags: ["인생 시뮬레이션", "맥시스", "3D"]
+  },
+  {
+    id: 45,
+    title: "심즈 3",
+    originalTitle: "The Sims 3",
+    series: "도시 · 생활 시뮬레이션",
+    developer: "맥시스",
+    releaseYear: "2009",
+    status: "플레이 완주",
+    summary: "로딩 없는 오픈 월드 마을과 특성·스타일 도구로 무한한 자유도를 구현한 작품.",
+    tags: ["인생 시뮬레이션", "오픈 월드", "맥시스"]
+  },
+  {
+    id: 46,
+    title: "심즈 4",
+    originalTitle: "The Sims 4",
+    series: "도시 · 생활 시뮬레이션",
+    developer: "맥시스",
+    releaseYear: "2014",
+    status: "플레이 완주",
+    summary: "감정 시스템과 직관적인 건축·심 만들기 기능으로 오랜 기간 즐긴 최신 심즈.",
+    tags: ["인생 시뮬레이션", "건축", "맥시스"]
+  },
+
+  // ── 클래식 RTS ──
+  {
+    id: 47,
+    title: "워크래프트 II: 타이드 오브 다크니스",
+    originalTitle: "Warcraft II: Tides of Darkness",
+    series: "클래식 RTS",
+    developer: "블리자드 엔터테인먼트",
+    releaseYear: "1995",
+    status: "클리어",
+    summary: "휴먼과 오크의 해전·공중전까지 아우르며 블리자드 RTS의 황금기를 연 고전 명작 클리어.",
+    tags: ["RTS", "블리자드", "90년대 고전"]
+  },
+  {
+    id: 48,
+    title: "커맨드 앤 컨커: 레드 얼럿",
+    originalTitle: "Command & Conquer: Red Alert",
+    series: "클래식 RTS",
+    developer: "웨스트우드 스튜디오",
+    releaseYear: "1996",
+    status: "클리어",
+    summary: "연합군과 소련군의 대체역사 전쟁, 실사 컷신과 'Hell March'가 강렬했던 RTS 명작 클리어.",
+    tags: ["RTS", "웨스트우드", "대체역사"]
+  },
+  {
+    id: 49,
+    title: "임진록",
+    originalTitle: "Imjinrok",
+    series: "클래식 RTS",
+    developer: "HQ팀 · 조이온",
+    releaseYear: "1997",
+    status: "클리어",
+    summary: "임진왜란을 배경으로 조선·일본·명 3국의 전투를 다룬 국산 실시간 전략 게임의 대표작 클리어.",
+    tags: ["RTS", "국산 고전", "임진왜란"]
+  },
+  {
+    id: 50,
+    title: "스타크래프트",
+    originalTitle: "StarCraft",
+    series: "클래식 RTS",
+    developer: "블리자드 엔터테인먼트",
+    releaseYear: "1998",
+    status: "클리어",
+    summary: "테란·저그·프로토스 3종족의 완벽한 비대칭 밸런스와 영웅 서사를 모두 정복한 불후의 명작.",
+    tags: ["RTS", "블리자드", "브루드 워"]
+  },
+  {
+    id: 51,
+    title: "커맨드 앤 컨커: 레드 얼럿 2",
+    originalTitle: "Command & Conquer: Red Alert 2",
+    series: "클래식 RTS",
+    developer: "웨스트우드 퍼시픽",
+    releaseYear: "2000",
+    status: "클리어",
+    summary: "유쾌하면서도 박진감 넘치는 병기들과 빠른 템포의 전투로 2000년대 초반을 수놓은 RTS 클리어.",
+    tags: ["RTS", "웨스트우드", "유리의 복수"]
+  },
+
+  // ── 스포츠 ──
+  {
+    id: 52,
+    title: "FIFA 시리즈",
+    originalTitle: "EA SPORTS FIFA Series",
+    series: "스포츠",
+    developer: "EA 스포츠",
+    releaseYear: "1993~",
+    status: "시리즈 완주",
+    summary: "커리어 모드와 방대한 라이선스로 오랜 세월 함께한 축구 게임의 양대 산맥.",
+    tags: ["축구", "스포츠", "EA 스포츠"]
+  },
+  {
+    id: 53,
+    title: "위닝 일레븐 시리즈",
+    originalTitle: "Winning Eleven (Pro Evolution Soccer) Series",
+    series: "스포츠",
+    developer: "코나미",
+    releaseYear: "1995~",
+    status: "시리즈 완주",
+    summary: "마스터 리그와 쫀득한 조작감으로 친구들과 밤새워 즐겼던 추억의 축구 게임 시리즈.",
+    tags: ["축구", "마스터 리그", "코나미"]
   }
 ];
