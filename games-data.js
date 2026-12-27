@@ -169,12 +169,12 @@ const GAMES_DATA = [
     tags: ["SRPG", "영걸전 시리즈", "조조"]
   },
 
-  // ── 노부나가의 야망 · 징기스칸 ──
+  // ── 노부나가의 야망 ──
   {
     id: 15,
     title: "노부나가의 야망: 천상기",
     originalTitle: "信長の野望·天翔記",
-    series: "노부나가의 야망 · 징기스칸",
+    series: "노부나가의 야망",
     developer: "코에이",
     releaseYear: "1994",
     status: "클리어",
@@ -185,7 +185,7 @@ const GAMES_DATA = [
     id: 16,
     title: "노부나가의 야망: 장성록",
     originalTitle: "信長の野望·将星録",
-    series: "노부나가의 야망 · 징기스칸",
+    series: "노부나가의 야망",
     developer: "코에이",
     releaseYear: "1997",
     status: "클리어",
@@ -196,18 +196,20 @@ const GAMES_DATA = [
     id: 17,
     title: "노부나가의 야망: 창조",
     originalTitle: "信長の野望·創造",
-    series: "노부나가의 야망 · 징기스칸",
+    series: "노부나가의 야망",
     developer: "코에이 테크모",
     releaseYear: "2013",
     status: "클리어",
     summary: "시리즈 30주년 기념작. 전국전(역사 이벤트)과 광활한 3D 전국 지도로 천하통일 달성.",
     tags: ["역사 시뮬레이션", "코에이 테크모", "천하통일"]
   },
+
+  // ── 푸른 늑대와 흰 암사슴 ──
   {
     id: 18,
     title: "푸른 늑대와 흰 암사슴: 원조비사",
     originalTitle: "蒼き狼と白き牝鹿·元朝秘史",
-    series: "노부나가의 야망 · 징기스칸",
+    series: "푸른 늑대와 흰 암사슴",
     developer: "코에이",
     releaseYear: "1992",
     status: "클리어",
@@ -218,7 +220,7 @@ const GAMES_DATA = [
     id: 19,
     title: "징기스칸: 푸른 늑대와 흰 암사슴 IV",
     originalTitle: "チンギスハーン·蒼き狼と白き牝鹿 IV",
-    series: "노부나가의 야망 · 징기스칸",
+    series: "푸른 늑대와 흰 암사슴",
     developer: "코에이",
     releaseYear: "1998",
     status: "클리어",
@@ -261,9 +263,112 @@ const GAMES_DATA = [
     tags: ["해양 모험", "패자의 증표", "코에이"]
   },
 
-  // ── 역전재판 시리즈 (1~6) ──
+  // ── 에이지 오브 엠파이어 ──
   {
     id: 23,
+    title: "에이지 오브 엠파이어",
+    originalTitle: "Age of Empires",
+    series: "에이지 오브 엠파이어",
+    developer: "앙상블 스튜디오",
+    releaseYear: "1997",
+    status: "클리어",
+    summary: "석기시대에서 철기시대까지 문명을 발전시키는 실시간 역사 전략(RTS)의 시작점 클리어.",
+    tags: ["RTS", "고대 문명", "앙상블 스튜디오"]
+  },
+  {
+    id: 24,
+    title: "에이지 오브 엠파이어 II: 에이지 오브 킹스",
+    originalTitle: "Age of Empires II: The Age of Kings",
+    series: "에이지 오브 엠파이어",
+    developer: "앙상블 스튜디오",
+    releaseYear: "1999",
+    status: "클리어",
+    summary: "잔 다르크, 살라딘, 징기스칸 캠페인과 성주·왕정 시대의 전략적 완성도를 정립한 RTS 전설 클리어.",
+    tags: ["RTS", "중세 전략", "앙상블 스튜디오"]
+  },
+  {
+    id: 25,
+    title: "에이지 오브 엠파이어 III",
+    originalTitle: "Age of Empires III",
+    series: "에이지 오브 엠파이어",
+    developer: "앙상블 스튜디오",
+    releaseYear: "2005",
+    status: "클리어",
+    summary: "신대륙 개척과 본국 도시(홈 시티) 카드 시스템을 도입한 근대 배경 RTS 클리어.",
+    tags: ["RTS", "대항해·근대", "앙상블 스튜디오"]
+  },
+  {
+    id: 26,
+    title: "에이지 오브 엠파이어 IV",
+    originalTitle: "Age of Empires IV",
+    series: "에이지 오브 엠파이어",
+    developer: "렐릭 엔터테인먼트",
+    releaseYear: "2021",
+    status: "클리어",
+    summary: "다큐멘터리풍 역사 캠페인과 비대칭 문명 설계로 계승·발전시킨 최신 정통 RTS 클리어.",
+    tags: ["RTS", "역사 캠페인", "렐릭"]
+  },
+
+  // ── 시드 마이어의 문명 (II ~ VI) ──
+  {
+    id: 27,
+    title: "시드 마이어의 문명 II",
+    originalTitle: "Sid Meier's Civilization II",
+    series: "문명",
+    developer: "마이크로프로즈",
+    releaseYear: "1996",
+    status: "클리어",
+    summary: "원로원 영상과 불가사의 영화가 인상적이었던 고전 4X 턴제 전략 명작 클리어.",
+    tags: ["4X", "턴제 전략", "마이크로프로즈"]
+  },
+  {
+    id: 28,
+    title: "시드 마이어의 문명 III",
+    originalTitle: "Sid Meier's Civilization III",
+    series: "문명",
+    developer: "파이락시스 게임즈",
+    releaseYear: "2001",
+    status: "클리어",
+    summary: "국경선·문화권과 전략 자원 개념이 정립되며 '한 턴만 더'의 중독성을 굳힌 작품 클리어.",
+    tags: ["4X", "턴제 전략", "파이락시스"]
+  },
+  {
+    id: 29,
+    title: "시드 마이어의 문명 IV",
+    originalTitle: "Sid Meier's Civilization IV",
+    series: "문명",
+    developer: "파이락시스 게임즈",
+    releaseYear: "2005",
+    status: "클리어",
+    summary: "바바 예투(Baba Yetu)의 선율과 함께 종교·위인 시스템을 꽃피운 시리즈 최고 명작 클리어.",
+    tags: ["4X", "턴제 전략", "파이락시스"]
+  },
+  {
+    id: 30,
+    title: "시드 마이어의 문명 V",
+    originalTitle: "Sid Meier's Civilization V",
+    series: "문명",
+    developer: "파이락시스 게임즈",
+    releaseYear: "2010",
+    status: "클리어",
+    summary: "육각 타일과 1타일 1유닛 시스템으로 전술적 깊이를 완전히 탈바꿈시킨 문명 V 클리어.",
+    tags: ["4X", "육각 타일", "파이락시스"]
+  },
+  {
+    id: 31,
+    title: "시드 마이어의 문명 VI",
+    originalTitle: "Sid Meier's Civilization VI",
+    series: "문명",
+    developer: "파이락시스 게임즈",
+    releaseYear: "2016",
+    status: "클리어",
+    summary: "특수지구(디스트릭트) 배치와 유레카 시스템으로 도시 설계의 재미를 극대화한 문명 VI 클리어.",
+    tags: ["4X", "특수지구", "파이락시스"]
+  },
+
+  // ── 역전재판 (1~6) ──
+  {
+    id: 32,
     title: "역전재판 123 나루호도 셀렉션",
     originalTitle: "역전재판: 소생하는 역전 · 역전재판 2 · 역전재판 3",
     series: "역전재판",
@@ -274,7 +379,7 @@ const GAMES_DATA = [
     tags: ["법정 추리", "어드벤처", "캡콤"]
   },
   {
-    id: 24,
+    id: 33,
     title: "역전재판 456 오도로키 셀렉션",
     originalTitle: "역전재판 4 · 역전재판 5 · 역전재판 6",
     series: "역전재판",
