@@ -59,10 +59,6 @@ body {
 
 /* Header */
 .hero {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 24px;
   border-bottom: 2px solid var(--ink-line);
   padding-bottom: 24px;
   margin-bottom: 32px;
@@ -90,26 +86,6 @@ body {
   font-size: 0.96rem;
   color: var(--ink-soft);
   word-break: keep-all;
-}
-
-/* 붉은 낙관 (Red Seal Stamp) */
-.seal-stamp {
-  width: 64px;
-  height: 64px;
-  border: 2.5px solid var(--seal-red);
-  color: var(--seal-red);
-  background: rgba(154, 36, 36, 0.04);
-  font-family: "Gungsuh", "궁서", "Noto Serif KR", serif;
-  font-size: 1.15rem;
-  font-weight: 700;
-  line-height: 1.1;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  place-items: center;
-  padding: 4px;
-  flex-shrink: 0;
-  transform: rotate(-3deg);
-  user-select: none;
 }
 
 /* 4 Chapter Cards */
@@ -255,17 +231,6 @@ body {
 
   .book-inner {
     padding: 24px 18px 20px;
-  }
-
-  .hero {
-    flex-direction: column;
-    gap: 14px;
-  }
-
-  .seal-stamp {
-    width: 54px;
-    height: 54px;
-    font-size: 0.98rem;
   }
 
   .menu-grid {
