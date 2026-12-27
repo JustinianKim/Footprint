@@ -616,5 +616,40 @@ const GAMES_DATA = [
     status: "시리즈 완주",
     summary: "마스터 리그와 쫀득한 조작감으로 친구들과 밤새워 즐겼던 추억의 축구 게임 시리즈.",
     tags: ["축구", "마스터 리그", "코나미"]
+  },
+
+  // ── 코만도스 ──
+  {
+    id: 54,
+    title: "코만도스: 적진 후방으로",
+    originalTitle: "Commandos: Behind Enemy Lines",
+    series: "코만도스",
+    developer: "파이로 스튜디오",
+    releaseYear: "1998",
+    status: "클리어",
+    summary: "적의 시야각을 피해 정교한 잠입·암살 퍼즐을 풀어내던 실시간 전술(RTT)의 전설 클리어.",
+    tags: ["실시간 전술", "잠입", "파이로 스튜디오"]
+  },
+  {
+    id: 55,
+    title: "코만도스 2: 용기의 대가",
+    originalTitle: "Commandos 2: Men of Courage",
+    series: "코만도스",
+    developer: "파이로 스튜디오",
+    releaseYear: "2001",
+    status: "클리어",
+    summary: "회전 가능한 실내외 3D 배경과 대폭 확장된 액션으로 시리즈 최고 명작으로 꼽히는 2편 클리어.",
+    tags: ["실시간 전술", "잠입", "파이로 스튜디오"]
+  },
+  {
+    id: 56,
+    title: "코만도스 3: 데스티네이션 베를린",
+    originalTitle: "Commandos 3: Destination Berlin",
+    series: "코만도스",
+    developer: "파이로 스튜디오",
+    releaseYear: "2003",
+    status: "클리어",
+    summary: "스탈린그라드·노르망디·베를린을 잇는 긴박한 전장 임무를 완수한 3편 클리어.",
+    tags: ["실시간 전술", "잠입", "파이로 스튜디오"]
   }
 ];
