@@ -91,31 +91,11 @@
     return pts;
   }
 
-  function calcAngleDeg(p1, p2) {
-    const cosLat = Math.cos(((p1[0] + p2[0]) / 2) * Math.PI / 180);
-    const dx = (p2[1] - p1[1]) * cosLat;
-    const dy = p2[0] - p1[0];
-    return (Math.atan2(dx, dy) * 180) / Math.PI;
-  }
-
-  function createArrowIcon(angleDeg, color) {
-    const size = 16;
-    return L.divIcon({
-      className: "arrow-marker",
-      html: `<svg width="${size}" height="${size}" viewBox="0 0 20 20" style="transform: rotate(${angleDeg}deg); display:block;">
-        <polygon points="10,2 17,17 10,13 3,17" fill="${color}" stroke="#f4ebd7" stroke-width="1.3"/>
-      </svg>`,
-      iconSize: [size, size],
-      iconAnchor: [size / 2, size / 2]
-    });
-  }
-
   if (latLngs.length > 1) {
     const allCurvePts = [];
     for (let i = 0; i < moves.length - 1; i++) {
       const p1 = [moves[i].lat, moves[i].lng];
       const p2 = [moves[i + 1].lat, moves[i + 1].lng];
-      const dist = Math.hypot(p2[0] - p1[0], p2[1] - p1[1]);
       const pts = buildCurvePoints(p1, p2, 0.16, 22);
       allCurvePts.push(...pts);
 
@@ -126,15 +106,6 @@
         dashArray: "8, 6",
         className: "flowing-line"
       }).addTo(map);
-
-      if (dist > 0.012) {
-        const midIdx = Math.floor(pts.length / 2);
-        const angle = calcAngleDeg(pts[Math.max(0, midIdx - 1)], pts[Math.min(pts.length - 1, midIdx + 1)]);
-        L.marker(pts[midIdx], {
-          icon: createArrowIcon(angle, "#9a2424"),
-          interactive: false
-        }).addTo(map);
-      }
     }
     pathBounds = L.latLngBounds(allCurvePts);
   } else if (latLngs.length === 1) {
