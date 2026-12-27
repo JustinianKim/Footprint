@@ -6,7 +6,7 @@
 
 const PROFILE_CONFIG = {
   title: "桑梓記 · 머물렀던 자리들",
-  subtitle: "1985년부터 현재까지, 머물렀던 공간과 시간의 기록",
+  subtitle: "거주지 이동 기록 (1985 ~ 현재)",
   author: "靑雲"
 };
 
@@ -216,7 +216,7 @@ const MOVES_DATA = [
     lat: 33.5173,
     lng: 126.5231,
     tag: "제주 생활",
-    summary: "제주시 탑동로 바닷가 근처에서 지낸 특별한 제주 생활.",
+    summary: "제주시 탑동로 거주 시기.",
     highlights: ["제주 탑동로", "바다 근처"]
   },
   {
@@ -386,7 +386,7 @@ const MOVES_DATA = [
     lng: 126.6787,
     tag: "현재",
     isCurrent: true,
-    summary: "인천 검단구 당하동의 새로운 보금자리.",
+    summary: "인천 검단구 당하동 태평아파트.",
     highlights: ["현재 거주지", "인천 검단구"]
   }
 ];

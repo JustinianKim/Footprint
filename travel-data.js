@@ -8,7 +8,7 @@
 
 const TRAVEL_CONFIG = {
   title: "浪遊記 · 바다 건너 닿은 곳",
-  subtitle: "세계 곳곳에서 마주한 풍경과 기억의 발자취 (예시 데이터)"
+  subtitle: "해외 방문지 및 여행 경로 기록 (예시)"
 };
 
 const TRAVEL_DATA = [

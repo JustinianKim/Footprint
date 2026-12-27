@@ -8,7 +8,7 @@
 
 const WORKS_CONFIG = {
   title: "匠心記 · 손끝에서 피어난 것들",
-  subtitle: "직접 쓰고, 짓고, 담아낸 소설·음악·게임 영상의 기록 (예시 데이터)"
+  subtitle: "소설·음악·게임 영상 창작 목록 (예시)"
 };
 
 const WORKS_DATA = [
