@@ -71,7 +71,7 @@
           </div>
         </a>
 
-        <a href="works.html" class="menu-card span-2">
+        <a href="works.html" class="menu-card">
           <div>
             <div class="chapter-vol">卷之五</div>
             <h2>匠心記 <span class="card-subtitle">· 손끝에서 피어난 것들</span></h2>
@@ -82,12 +82,24 @@
             <span class="card-cta">열어보기 →</span>
           </div>
         </a>
+
+        <a href="family.html" class="menu-card">
+          <div>
+            <div class="chapter-vol">卷之六</div>
+            <h2>世譜記 <span class="card-subtitle">· 대를 이어 내려온 계보</span></h2>
+            <p>선조로부터 나에게로 이어진 가계도 기록</p>
+          </div>
+          <div class="card-footer">
+            <span class="card-stat" id="home-family-stat">세대 3대 · 인물 7명</span>
+            <span class="card-cta">열어보기 →</span>
+          </div>
+        </a>
       </section>
 
       <footer class="home-footer">
         <span>1985.03.02 ~</span>
         <span class="footer-right">
-          <span>卷之一 — 卷之五</span>
+          <span>卷之一 — 卷之六</span>
           <a
             href="https://github.com/JustinianKim/Footprint/archive/refs/heads/main.zip"
             class="quiet-download"
@@ -104,6 +116,7 @@
   <script src="languages-data.js?v=44"></script>
   <script src="games-data.js?v=44"></script>
   <script src="works-data.js?v=44"></script>
+  <script src="family-data.js?v=46"></script>
   <script>
     (function () {
       if (typeof MOVES_DATA !== "undefined" && Array.isArray(MOVES_DATA)) {
@@ -138,6 +151,13 @@
         if (el) {
           const cats = new Set(WORKS_DATA.map((w) => w.category).filter(Boolean));
           el.textContent = `작품 ${WORKS_DATA.length}편 · ${cats.size}개 분야`;
+        }
+      }
+      if (typeof FAMILY_DATA !== "undefined" && Array.isArray(FAMILY_DATA)) {
+        const el = document.getElementById("home-family-stat");
+        if (el) {
+          const gens = new Set(FAMILY_DATA.map((f) => f.generation).filter(Boolean));
+          el.textContent = `세대 ${gens.size}대 · 인물 ${FAMILY_DATA.length}명`;
         }
       }
     })();
