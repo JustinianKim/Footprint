@@ -562,6 +562,11 @@ class SearchableSelect {
     }
 }
 
+function isSamplePeople(people) {
+    if (!Array.isArray(people) || people.length !== SAMPLE_DATA.people.length) return false;
+    return people.every((p, i) => p.id === SAMPLE_DATA.people[i].id && p.name === SAMPLE_DATA.people[i].name);
+}
+
 function loadData() {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved) {
@@ -576,10 +581,14 @@ function loadData() {
                 updateOptionsUI();
             }
             updateLanguageUI();
+            if (isSamplePeople(state.people)) {
+                loadDefaultFamilyJson();
+            }
         } catch (e) {
             state.people = SAMPLE_DATA.people;
             state.history = [];
             state.redoStack = [];
+            loadDefaultFamilyJson();
         }
     } else {
         state.people = SAMPLE_DATA.people;
@@ -590,12 +599,12 @@ function loadData() {
     }
 }
 
-async function loadDefaultFamilyJson() {
+async function loadDefaultFamilyJson(forceSave = false) {
     try {
         const res = await fetch('./family-data.json');
-        if (!res.ok) return;
+        if (!res.ok) return false;
         const data = await res.json();
-        if (!data || !Array.isArray(data.people)) return;
+        if (!data || !Array.isArray(data.people)) return false;
         state.people = data.people;
         state.history = [];
         state.redoStack = [];
@@ -605,12 +614,14 @@ async function loadDefaultFamilyJson() {
             updateOptionsUI();
         }
         updateLanguageUI();
+        if (forceSave) saveData();
         render();
-        if (!loadViewportState()) {
+        if (!loadViewportState() || forceSave) {
             centerTree();
         }
+        return true;
     } catch (e) {
-        // Fallback to SAMPLE_DATA when fetch is unavailable (e.g. file://)
+        return false;
     }
 }
 
@@ -1872,15 +1883,18 @@ function importData(e) {
     reader.readAsText(file);
 }
 
-function resetData() {
+async function resetData() {
     if (confirm(I18N_DICT[state.lang].confirmReset)) {
         pushToHistory();
-        state.people = JSON.parse(JSON.stringify(SAMPLE_DATA.people));
-        state.lang = 'ko';
-        updateLanguageUI();
-        saveData();
-        render();
-        centerTree();
+        const loaded = await loadDefaultFamilyJson(true);
+        if (!loaded) {
+            state.people = JSON.parse(JSON.stringify(SAMPLE_DATA.people));
+            state.lang = 'ko';
+            updateLanguageUI();
+            saveData();
+            render();
+            centerTree();
+        }
     }
 }
 
