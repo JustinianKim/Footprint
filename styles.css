@@ -455,6 +455,79 @@ body {
   color: var(--ink-muted);
 }
 
+/* Travel Filter Bar */
+.travel-filter-bar {
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--ink-line-soft);
+  background: var(--hanji-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.travel-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.travel-chip-btn {
+  appearance: none;
+  border: 1px solid var(--ink-line-soft);
+  background: var(--hanji-card);
+  color: var(--ink-soft);
+  padding: 4px 10px;
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.travel-chip-btn:hover {
+  border-color: var(--ink-line);
+  color: var(--ink);
+}
+
+.travel-chip-btn.active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--hanji-surface);
+}
+
+.travel-country-select {
+  width: 100%;
+  border: 1px solid var(--ink-line-soft);
+  background: var(--hanji-card-active);
+  color: var(--ink);
+  padding: 6px 10px;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  outline: none;
+  cursor: pointer;
+}
+
+.travel-country-select:focus {
+  border-color: var(--seal-red);
+}
+
+.card-tag.card-tag-business {
+  color: var(--seal-red);
+  border-color: rgba(154, 36, 36, 0.38);
+  background: var(--seal-red-soft);
+}
+
+.custom-pin.home-pin {
+  width: 24px;
+  height: 24px;
+  font-size: 0.72rem;
+  background: var(--ink);
+  color: var(--hanji-surface);
+  border-color: var(--hanji-surface);
+}
+
 /* Responsive (Mobile / Tablet) */
 @media (max-width: 900px) {
   .app-shell {

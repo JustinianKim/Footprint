@@ -1,36 +1,39 @@
 (function () {
   "use strict";
 
-  const trips = Array.isArray(TRAVEL_DATA) ? TRAVEL_DATA : [];
-  let activeIndex = trips.length > 0 ? 0 : -1;
+  const allTrips = Array.isArray(TRAVEL_DATA) ? TRAVEL_DATA : [];
+  const KOREA_ORIGIN = [37.4602, 126.4407]; // 인천국제공항 기준
+
+  let currentPurpose = "전체";
+  let currentCountry = "전체";
+  let filteredTrips = [];
+  let activeIndex = -1;
   let playTimer = null;
 
-  const markers = [];
-  const cards = [];
+  let cards = [];
+  let spotMarkers = new Map(); // coordKey -> { marker, tripIndices }
+  let activeArcLayer = null;
+  let pathBounds = null;
 
-  // 1. 헤더 및 통계 초기화
+  // 1. 헤더 초기화
   const titleEl = document.getElementById("page-title");
   const subtitleEl = document.getElementById("page-subtitle");
   if (typeof TRAVEL_CONFIG !== "undefined") {
     if (TRAVEL_CONFIG.title) {
       titleEl.textContent = TRAVEL_CONFIG.title;
-      document.title = TRAVEL_CONFIG.title;
+      document.title = `${TRAVEL_CONFIG.title} — 靑雲浮生記`;
     }
     if (TRAVEL_CONFIG.subtitle) {
       subtitleEl.textContent = TRAVEL_CONFIG.subtitle;
     }
   }
 
-  const uniqueCountries = new Set(trips.map((t) => t.country).filter(Boolean));
-  document.getElementById("stat-countries").textContent = `${uniqueCountries.size}개국`;
-  document.getElementById("stat-trips").textContent = `${trips.length}회`;
-
   // 2. 세계 지도 초기화
   const map = L.map("map", {
     zoomControl: true,
     scrollWheelZoom: true,
     worldCopyJump: true
-  }).setView([25, 100], 3);
+  }).setView([25, 118], 4);
 
   const osmLayer = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
@@ -64,24 +67,17 @@
     }
   });
 
-  // 3. 이동 경로 선
-  const latLngs = trips.map((t) => [t.lat, t.lng]);
-  let pathBounds = null;
+  const markersLayer = L.layerGroup().addTo(map);
+  const routesLayer = L.layerGroup().addTo(map);
 
-  if (latLngs.length > 1) {
-    const routeLine = L.polyline(latLngs, {
-      color: "#2c5545",
-      weight: 2.5,
-      opacity: 0.78,
-      dashArray: "7, 6"
-    }).addTo(map);
-    pathBounds = routeLine.getBounds();
-  } else if (latLngs.length === 1) {
-    pathBounds = L.latLngBounds(latLngs);
-  }
-
-  // 4. 타임라인 카드 & 마커
-  const timelineListEl = document.getElementById("timeline-list");
+  // 출발지(한국) 마커
+  const homeIcon = L.divIcon({
+    className: "",
+    html: '<div class="custom-pin home-pin" title="대한민국 (출발)">韓</div>',
+    iconSize: [24, 24],
+    iconAnchor: [12, 12]
+  });
+  L.marker(KOREA_ORIGIN, { icon: homeIcon, interactive: false, zIndexOffset: -100 }).addTo(map);
 
   function escapeHtml(str) {
     if (!str) return "";
@@ -92,97 +88,280 @@
       .replace(/"/g, "&quot;");
   }
 
-  trips.forEach((trip, idx) => {
-    const card = document.createElement("article");
-    card.className = "move-card";
-    card.dataset.order = trip.order ?? idx + 1;
-    card.tabIndex = 0;
+  function coordKey(lat, lng) {
+    return `${Number(lat).toFixed(4)},${Number(lng).toFixed(4)}`;
+  }
 
-    const imageHtml = trip.image
-      ? `<img class="card-image" src="${escapeHtml(trip.image)}" alt="${escapeHtml(trip.title)}" loading="lazy" />`
-      : "";
+  function buildCurvePoints(p1, p2, bowFactor = 0.14, steps = 28) {
+    const lat1 = p1[0], lng1 = p1[1];
+    const lat2 = p2[0], lng2 = p2[1];
+    const dLat = lat2 - lat1;
+    const dLng = lng2 - lng1;
+    const dist = Math.hypot(dLat, dLng);
+    if (dist < 0.01) return [p1, p2];
 
-    const highlightsHtml = Array.isArray(trip.highlights) && trip.highlights.length > 0
-      ? `<div class="highlights">${trip.highlights
-          .map((h) => `<span class="highlight-chip"># ${escapeHtml(h)}</span>`)
-          .join("")}</div>`
-      : "";
+    const midLat = (lat1 + lat2) / 2;
+    const midLng = (lng1 + lng2) / 2;
+    const ctrlLat = midLat - dLng * bowFactor;
+    const ctrlLng = midLng + dLat * bowFactor;
 
-    card.innerHTML = `
-      <div class="card-meta">
-        <span class="card-period">${escapeHtml(trip.period)}${trip.years ? ` · ${escapeHtml(trip.years)}` : ""}</span>
-        ${trip.tag ? `<span class="card-tag">${escapeHtml(trip.tag)}</span>` : ""}
-      </div>
-      <h2 class="card-title">${escapeHtml(trip.title)}</h2>
-      <div class="card-region">${escapeHtml(trip.region)}</div>
-      ${imageHtml}
-      ${trip.summary ? `<p class="card-summary">${escapeHtml(trip.summary)}</p>` : ""}
-      ${highlightsHtml}
-    `;
+    const pts = [];
+    for (let i = 0; i <= steps; i++) {
+      const t = i / steps;
+      const u = 1 - t;
+      pts.push([
+        u * u * lat1 + 2 * u * t * ctrlLat + t * t * lat2,
+        u * u * lng1 + 2 * u * t * ctrlLng + t * t * lng2
+      ]);
+    }
+    return pts;
+  }
 
-    card.addEventListener("click", () => {
-      stopPlayback();
-      selectTrip(idx, { fly: true, scroll: false });
+  // 3. 필터 UI 구성
+  const purposeFiltersEl = document.getElementById("purpose-filters");
+  const countryFilterEl = document.getElementById("country-filter");
+  const timelineListEl = document.getElementById("timeline-list");
+
+  const purposeOrder = ["전체", "여행", "출장", "연수", "미상"];
+  const availablePurposes = purposeOrder.filter(
+    (p) => p === "전체" || allTrips.some((t) => (t.purpose || t.tag) === p)
+  );
+
+  function renderPurposeFilters() {
+    purposeFiltersEl.innerHTML = "";
+    availablePurposes.forEach((p) => {
+      const count = p === "전체"
+        ? allTrips.length
+        : allTrips.filter((t) => (t.purpose || t.tag) === p).length;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `travel-chip-btn${p === currentPurpose ? " active" : ""}`;
+      btn.textContent = `${p} (${count})`;
+      btn.addEventListener("click", () => {
+        stopPlayback();
+        currentPurpose = p;
+        renderPurposeFilters();
+        applyFiltersAndRender(true);
+      });
+      purposeFiltersEl.appendChild(btn);
+    });
+  }
+
+  function renderCountrySelect() {
+    const counts = new Map();
+    allTrips.forEach((t) => {
+      if (!t.country) return;
+      counts.set(t.country, (counts.get(t.country) || 0) + 1);
+    });
+    const sorted = [...counts.entries()].sort((a, b) => b[1] - a[1]);
+
+    countryFilterEl.innerHTML = "";
+    const allOpt = document.createElement("option");
+    allOpt.value = "전체";
+    allOpt.textContent = `전체 국가 (${counts.size}개국 · ${allTrips.length}회)`;
+    countryFilterEl.appendChild(allOpt);
+
+    sorted.forEach(([country, cnt]) => {
+      const opt = document.createElement("option");
+      opt.value = country;
+      opt.textContent = `${country} (${cnt}회)`;
+      countryFilterEl.appendChild(opt);
     });
 
-    card.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
+    countryFilterEl.value = currentCountry;
+    countryFilterEl.addEventListener("change", () => {
+      stopPlayback();
+      currentCountry = countryFilterEl.value;
+      applyFiltersAndRender(true);
+    });
+  }
+
+  // 4. 필터 적용 및 타임라인 + 지도 마커 렌더링
+  function applyFiltersAndRender(fitMap) {
+    filteredTrips = allTrips.filter((t) => {
+      const pMatch = currentPurpose === "전체" || (t.purpose || t.tag) === currentPurpose;
+      const cMatch = currentCountry === "전체" || t.country === currentCountry;
+      return pMatch && cMatch;
+    });
+
+    // 통계 업데이트
+    const uniqueCountries = new Set(filteredTrips.map((t) => t.country).filter(Boolean));
+    const totalDays = filteredTrips.reduce((acc, t) => acc + (Number(t.days) || 0), 0);
+    document.getElementById("stat-countries").textContent = `${uniqueCountries.size}개국`;
+    document.getElementById("stat-trips").textContent = `${filteredTrips.length}회`;
+    const daysEl = document.getElementById("stat-days");
+    if (daysEl) daysEl.textContent = `${totalDays.toLocaleString()}일`;
+
+    // 타임라인 카드 렌더링
+    timelineListEl.innerHTML = "";
+    cards = [];
+
+    filteredTrips.forEach((trip, idx) => {
+      const card = document.createElement("article");
+      card.className = "move-card";
+      card.dataset.order = trip.order ?? idx + 1;
+      card.tabIndex = 0;
+
+      const highlightsHtml = Array.isArray(trip.highlights) && trip.highlights.length > 0
+        ? `<div class="highlights">${trip.highlights
+            .map((h) => `<span class="highlight-chip"># ${escapeHtml(h)}</span>`)
+            .join("")}</div>`
+        : "";
+
+      const tagClass = (trip.purpose || trip.tag) === "출장" ? " card-tag-business" : "";
+
+      card.innerHTML = `
+        <div class="card-meta">
+          <span class="card-period">${escapeHtml(trip.period)}${trip.years ? ` · ${escapeHtml(trip.years)}` : ""}</span>
+          ${trip.tag ? `<span class="card-tag${tagClass}">${escapeHtml(trip.tag)}</span>` : ""}
+        </div>
+        <h2 class="card-title">${escapeHtml(trip.title)}</h2>
+        <div class="card-region">${escapeHtml(trip.region)}</div>
+        ${trip.summary ? `<p class="card-summary">${escapeHtml(trip.summary)}</p>` : ""}
+        ${highlightsHtml}
+      `;
+
+      card.addEventListener("click", () => {
         stopPlayback();
         selectTrip(idx, { fly: true, scroll: false });
+      });
+
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          stopPlayback();
+          selectTrip(idx, { fly: true, scroll: false });
+        }
+      });
+
+      timelineListEl.appendChild(card);
+      cards.push(card);
+    });
+
+    // 지도 마커(도시별 그룹화) 렌더링
+    markersLayer.clearLayers();
+    routesLayer.clearLayers();
+    activeArcLayer = null;
+    spotMarkers = new Map();
+
+    const groups = new Map();
+    filteredTrips.forEach((trip, idx) => {
+      const key = coordKey(trip.lat, trip.lng);
+      if (!groups.has(key)) {
+        groups.set(key, {
+          lat: trip.lat,
+          lng: trip.lng,
+          label: trip.city || trip.country,
+          country: trip.country,
+          tripIndices: []
+        });
       }
+      groups.get(key).tripIndices.push(idx);
     });
 
-    timelineListEl.appendChild(card);
-    cards.push(card);
+    const allPoints = [];
 
-    const icon = L.divIcon({
-      className: "",
-      html: `<div class="custom-pin current" data-pin-idx="${idx}">${trip.order ?? idx + 1}</div>`,
-      iconSize: [28, 28],
-      iconAnchor: [14, 14],
-      popupAnchor: [0, -14]
+    groups.forEach((group, key) => {
+      allPoints.push([group.lat, group.lng]);
+      const count = group.tripIndices.length;
+
+      // 한국에서 각 방문지로 향하는 은은한 배경 곡선
+      const bgPts = buildCurvePoints(KOREA_ORIGIN, [group.lat, group.lng], 0.14, 24);
+      L.polyline(bgPts, {
+        color: "#2c5545",
+        weight: 1.5,
+        opacity: 0.25,
+        dashArray: "4, 6",
+        interactive: false
+      }).addTo(routesLayer);
+
+      const icon = L.divIcon({
+        className: "",
+        html: `<div class="custom-pin current count-pin" data-spot-key="${escapeHtml(key)}" title="${escapeHtml(group.label)} (${count}회)">${count}</div>`,
+        iconSize: [28, 28],
+        iconAnchor: [14, 14],
+        popupAnchor: [0, -14]
+      });
+
+      const marker = L.marker([group.lat, group.lng], { icon }).addTo(markersLayer);
+
+      marker.on("click", () => {
+        stopPlayback();
+        const posInGroup = group.tripIndices.indexOf(activeIndex);
+        const nextTripIdx =
+          posInGroup >= 0 && posInGroup < group.tripIndices.length - 1
+            ? group.tripIndices[posInGroup + 1]
+            : group.tripIndices[0];
+        selectTrip(nextTripIdx, { fly: false, scroll: true });
+      });
+
+      spotMarkers.set(key, { marker, group });
     });
 
-    const marker = L.marker([trip.lat, trip.lng], { icon }).addTo(map);
-    marker.bindPopup(`
-      <div class="popup-content">
-        <div class="popup-period">${escapeHtml(trip.period)}</div>
-        <div class="popup-title">${escapeHtml(trip.title)}</div>
-        <div class="popup-region">${escapeHtml(trip.region)}</div>
-      </div>
-    `);
+    if (allPoints.length > 0) {
+      allPoints.push(KOREA_ORIGIN);
+      pathBounds = L.latLngBounds(allPoints);
+    } else {
+      pathBounds = null;
+    }
 
-    marker.on("click", () => {
-      stopPlayback();
-      selectTrip(idx, { fly: false, scroll: true });
-    });
+    activeIndex = -1;
+    if (filteredTrips.length > 0) {
+      selectTrip(0, { fly: false, scroll: false, openPopup: false });
+    }
+    if (fitMap && pathBounds) {
+      map.fitBounds(pathBounds, { padding: [44, 44] });
+    }
+  }
 
-    markers.push(marker);
-  });
-
-  function selectTrip(idx, options = { fly: true, scroll: true }) {
-    if (idx < 0 || idx >= trips.length) return;
+  function selectTrip(idx, options = { fly: true, scroll: true, openPopup: true }) {
+    if (idx < 0 || idx >= filteredTrips.length) return;
     activeIndex = idx;
 
     cards.forEach((card, i) => {
       card.classList.toggle("active", i === idx);
     });
 
-    document.querySelectorAll(".custom-pin").forEach((pin) => {
-      const pinIdx = Number(pin.dataset.pinIdx);
-      pin.classList.toggle("active", pinIdx === idx);
+    const target = filteredTrips[idx];
+    const key = coordKey(target.lat, target.lng);
+
+    document.querySelectorAll(".custom-pin[data-spot-key]").forEach((pin) => {
+      pin.classList.toggle("active", pin.dataset.spotKey === key);
     });
 
-    const target = trips[idx];
-    const targetMarker = markers[idx];
+    // 선택된 여정의 강조 경로선 (한국 → 목적지)
+    if (activeArcLayer) {
+      routesLayer.removeLayer(activeArcLayer);
+      activeArcLayer = null;
+    }
+    const arcPts = buildCurvePoints(KOREA_ORIGIN, [target.lat, target.lng], 0.14, 30);
+    const arcColor = (target.purpose || target.tag) === "출장" ? "#9a2424" : "#2c5545";
+    activeArcLayer = L.polyline(arcPts, {
+      color: arcColor,
+      weight: 2.8,
+      opacity: 0.9,
+      dashArray: "8, 6",
+      className: "flowing-line"
+    }).addTo(routesLayer);
 
-    if (options.fly) {
-      map.flyTo([target.lat, target.lng], 8, { duration: 1.0 });
+    const spot = spotMarkers.get(key);
+    if (spot) {
+      const visitCount = spot.group.tripIndices.length;
+      const countLabel = visitCount > 1 ? ` · 이 지역 총 ${visitCount}회 방문` : "";
+      spot.marker.bindPopup(`
+        <div class="popup-content">
+          <div class="popup-period">#${escapeHtml(target.order)} · ${escapeHtml(target.period)} (${escapeHtml(target.years)})</div>
+          <div class="popup-title">${escapeHtml(target.title)}</div>
+          <div class="popup-region">${escapeHtml(target.tag || "")}${escapeHtml(countLabel)}</div>
+        </div>
+      `);
+      if (options.openPopup !== false) {
+        spot.marker.openPopup();
+      }
     }
 
-    if (targetMarker) {
-      targetMarker.openPopup();
+    if (options.fly) {
+      map.flyTo([target.lat, target.lng], 6, { duration: 0.85 });
     }
 
     if (options.scroll && cards[idx]) {
@@ -190,6 +369,7 @@
     }
   }
 
+  // 5. 컨트롤 버튼
   const btnFitAll = document.getElementById("btn-fit-all");
   const btnPrev = document.getElementById("btn-prev");
   const btnNext = document.getElementById("btn-next");
@@ -197,7 +377,7 @@
 
   function fitAllBounds() {
     if (pathBounds) {
-      map.flyToBounds(pathBounds, { padding: [50, 50], duration: 0.9 });
+      map.flyToBounds(pathBounds, { padding: [44, 44], duration: 0.8 });
     }
   }
 
@@ -211,23 +391,23 @@
   }
 
   function startPlayback() {
-    if (trips.length === 0) return;
+    if (filteredTrips.length === 0) return;
     stopPlayback();
 
-    let step = 0;
+    let step = activeIndex >= 0 && activeIndex < filteredTrips.length - 1 ? activeIndex : 0;
     btnPlay.textContent = "■ 재생 중지";
     btnPlay.classList.add("playing");
-    selectTrip(step, { fly: true, scroll: true });
+    selectTrip(step, { fly: true, scroll: true, openPopup: true });
 
     playTimer = setInterval(() => {
       step += 1;
-      if (step >= trips.length) {
+      if (step >= filteredTrips.length) {
         stopPlayback();
         fitAllBounds();
         return;
       }
-      selectTrip(step, { fly: true, scroll: true });
-    }, 2600);
+      selectTrip(step, { fly: true, scroll: true, openPopup: true });
+    }, 1800);
   }
 
   btnFitAll.addEventListener("click", () => {
@@ -237,14 +417,16 @@
 
   btnPrev.addEventListener("click", () => {
     stopPlayback();
-    const nextIdx = activeIndex > 0 ? activeIndex - 1 : trips.length - 1;
-    selectTrip(nextIdx, { fly: true, scroll: true });
+    if (filteredTrips.length === 0) return;
+    const nextIdx = activeIndex > 0 ? activeIndex - 1 : filteredTrips.length - 1;
+    selectTrip(nextIdx, { fly: true, scroll: true, openPopup: true });
   });
 
   btnNext.addEventListener("click", () => {
     stopPlayback();
-    const nextIdx = activeIndex < trips.length - 1 ? activeIndex + 1 : 0;
-    selectTrip(nextIdx, { fly: true, scroll: true });
+    if (filteredTrips.length === 0) return;
+    const nextIdx = activeIndex < filteredTrips.length - 1 ? activeIndex + 1 : 0;
+    selectTrip(nextIdx, { fly: true, scroll: true, openPopup: true });
   });
 
   btnPlay.addEventListener("click", () => {
@@ -255,12 +437,7 @@
     }
   });
 
-  if (pathBounds) {
-    map.fitBounds(pathBounds, { padding: [50, 50] });
-  }
-  if (trips.length > 0) {
-    cards[0].classList.add("active");
-    const firstPin = document.querySelector('.custom-pin[data-pin-idx="0"]');
-    if (firstPin) firstPin.classList.add("active");
-  }
+  renderPurposeFilters();
+  renderCountrySelect();
+  applyFiltersAndRender(true);
 })();

@@ -41,7 +41,7 @@
             <p>해외 방문지 및 여행 경로 기록</p>
           </div>
           <div class="card-footer">
-            <span class="card-stat" id="home-travel-stat">방문 국가 3개국</span>
+            <span class="card-stat" id="home-travel-stat">방문 국가 11개국 · 출국 131회</span>
           </div>
         </a>
 
@@ -106,7 +106,7 @@
   </div>
 
   <script src="data.js?v=44"></script>
-  <script src="travel-data.js?v=44"></script>
+  <script src="travel-data.js?v=47"></script>
   <script src="languages-data.js?v=44"></script>
   <script src="games-data.js?v=44"></script>
   <script src="works-data.js?v=44"></script>
@@ -122,7 +122,7 @@
         const el = document.getElementById("home-travel-stat");
         if (el) {
           const countries = new Set(TRAVEL_DATA.map((t) => t.country).filter(Boolean));
-          el.textContent = `방문 국가 ${countries.size}개국 · 여행 ${TRAVEL_DATA.length}회`;
+          el.textContent = `방문 국가 ${countries.size}개국 · 출국 ${TRAVEL_DATA.length}회`;
         }
       }
       if (typeof LANGUAGES_DATA !== "undefined" && Array.isArray(LANGUAGES_DATA)) {

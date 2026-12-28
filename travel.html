@@ -16,7 +16,7 @@
     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
     crossorigin=""
   />
-  <link rel="stylesheet" href="styles.css?v=32" />
+  <link rel="stylesheet" href="styles.css?v=36" />
 </head>
 <body>
   <div class="app-shell">
@@ -24,17 +24,18 @@
       <div class="brand-row">
         <a href="index.html" class="btn back-btn" title="메인 홈으로 돌아가기">← 메인으로</a>
         <div class="brand-area">
-          <h1 id="page-title">해외 여행 기록</h1>
-          <p id="page-subtitle">세계 곳곳에서 마주한 풍경과 기억의 발자취</p>
+          <h1 id="page-title">浪遊記 · 바다 건너 닿은 곳</h1>
+          <p id="page-subtitle">해외 출입국 및 방문 기록 (2001 ~ 2026)</p>
         </div>
       </div>
 
       <div class="header-controls">
         <div class="stats-bar">
           <div class="stat-pill">방문 국가 <strong id="stat-countries">0</strong></div>
-          <div class="stat-pill">여행 횟수 <strong id="stat-trips">0</strong></div>
+          <div class="stat-pill">출국 <strong id="stat-trips">0</strong></div>
+          <div class="stat-pill">체류 <strong id="stat-days">0</strong></div>
         </div>
-        <button type="button" class="btn" id="btn-fit-all" title="모든 여행지가 보이도록 지도 맞춤">
+        <button type="button" class="btn" id="btn-fit-all" title="모든 방문지가 보이도록 지도 맞춤">
           전체 보기
         </button>
         <button type="button" class="btn btn-primary" id="btn-play">
@@ -44,18 +45,24 @@
     </header>
 
     <main class="main-content">
-      <section class="timeline-panel" aria-label="해외 여행 타임라인">
+      <section class="timeline-panel" aria-label="해외 방문 타임라인">
         <div class="timeline-toolbar">
           <span>卷之二 · 浪遊記</span>
           <div class="nav-arrows">
-            <button type="button" class="icon-btn" id="btn-prev" title="이전 여행">↑</button>
-            <button type="button" class="icon-btn" id="btn-next" title="다음 여행">↓</button>
+            <button type="button" class="icon-btn" id="btn-prev" title="이전 기록">↑</button>
+            <button type="button" class="icon-btn" id="btn-next" title="다음 기록">↓</button>
+          </div>
+        </div>
+        <div class="travel-filter-bar" id="travel-filter-bar">
+          <div class="travel-filter-row" id="purpose-filters"></div>
+          <div class="travel-filter-row">
+            <select id="country-filter" class="travel-country-select" aria-label="국가 필터"></select>
           </div>
         </div>
         <div class="timeline-list" id="timeline-list"></div>
       </section>
 
-      <section class="map-panel" aria-label="해외 여행 지도">
+      <section class="map-panel" aria-label="해외 방문 지도">
         <div id="map"></div>
       </section>
     </main>
@@ -66,7 +73,7 @@
     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
     crossorigin=""
   ></script>
-  <script src="travel-data.js?v=32"></script>
-  <script src="travel-app.js?v=32"></script>
+  <script src="travel-data.js?v=47"></script>
+  <script src="travel-app.js?v=47"></script>
 </body>
 </html>
