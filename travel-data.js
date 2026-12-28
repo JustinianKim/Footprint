@@ -360,6 +360,7 @@ const TRAVEL_DATA = [
   {
     id: 21,
     order: 21,
+    stops: [{ name: "홍콩", lat: 22.2783, lng: 114.1747 }, { name: "광저우", lat: 23.1291, lng: 113.2644 }],
     country: "중국",
     city: "광저우",
     purpose: "여행",
@@ -514,6 +515,7 @@ const TRAVEL_DATA = [
   {
     id: 30,
     order: 30,
+    stops: [{ name: "마카오", lat: 22.1987, lng: 113.5439 }, { name: "광저우", lat: 23.1291, lng: 113.2644 }],
     country: "마카오",
     city: "마카오",
     purpose: "여행",
@@ -1980,6 +1982,7 @@ const TRAVEL_DATA = [
   {
     id: 115,
     order: 115,
+    stops: [{ name: "홍콩", lat: 22.2783, lng: 114.1747 }, { name: "하이커우", lat: 20.044, lng: 110.1999 }],
     country: "중국",
     city: "하이커우",
     purpose: "출장",
