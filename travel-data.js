@@ -271,7 +271,7 @@ const TRAVEL_DATA = [
     order: 16,
     country: "일본",
     city: "오사카",
-    purpose: "출장",
+    purpose: "여행",
     title: "일본 오사카",
     region: "일본 · 오사카",
     period: "2016.06.16 ~ 2016.06.18",
@@ -279,8 +279,8 @@ const TRAVEL_DATA = [
     days: 3,
     lat: 34.6937,
     lng: 135.5023,
-    tag: "출장",
-    summary: "오사카 출장.",
+    tag: "여행",
+    summary: "",
     highlights: ["오사카"]
   },
   {
