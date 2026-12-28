@@ -73,9 +73,9 @@
   // 출발지(한국) 마커
   const homeIcon = L.divIcon({
     className: "",
-    html: '<div class="custom-pin home-pin" title="대한민국 (출발)">韓</div>',
-    iconSize: [24, 24],
-    iconAnchor: [12, 12]
+    html: '<div class="travel-home-dot" title="대한민국 (출발)"></div>',
+    iconSize: [12, 12],
+    iconAnchor: [6, 6]
   });
   L.marker(KOREA_ORIGIN, { icon: homeIcon, interactive: false, zIndexOffset: -100 }).addTo(map);
 
@@ -275,12 +275,14 @@
         interactive: false
       }).addTo(routesLayer);
 
+      const tier = count >= 10 ? "tier-3" : count >= 3 ? "tier-2" : "tier-1";
+      const size = count >= 10 ? 18 : count >= 3 ? 14 : 11;
       const icon = L.divIcon({
         className: "",
-        html: `<div class="custom-pin current count-pin" data-spot-key="${escapeHtml(key)}" title="${escapeHtml(group.label)} (${count}회)">${count}</div>`,
-        iconSize: [28, 28],
-        iconAnchor: [14, 14],
-        popupAnchor: [0, -14]
+        html: `<div class="travel-dot-pin ${tier}" data-spot-key="${escapeHtml(key)}" title="${escapeHtml(group.label)} (${count}회)"></div>`,
+        iconSize: [size, size],
+        iconAnchor: [size / 2, size / 2],
+        popupAnchor: [0, -(size / 2 + 4)]
       });
 
       const marker = L.marker([group.lat, group.lng], { icon }).addTo(markersLayer);
@@ -325,7 +327,7 @@
     const target = filteredTrips[idx];
     const key = coordKey(target.lat, target.lng);
 
-    document.querySelectorAll(".custom-pin[data-spot-key]").forEach((pin) => {
+    document.querySelectorAll(".travel-dot-pin[data-spot-key]").forEach((pin) => {
       pin.classList.toggle("active", pin.dataset.spotKey === key);
     });
 

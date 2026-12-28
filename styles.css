@@ -519,13 +519,51 @@ body {
   background: var(--seal-red-soft);
 }
 
-.custom-pin.home-pin {
-  width: 24px;
-  height: 24px;
-  font-size: 0.72rem;
+.travel-home-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
   background: var(--ink);
-  color: var(--hanji-surface);
-  border-color: var(--hanji-surface);
+  border: 2px solid var(--hanji-surface);
+  box-shadow: 0 1px 4px rgba(30, 24, 18, 0.35);
+}
+
+.travel-dot-pin {
+  border-radius: 50%;
+  background: var(--pine);
+  border: 2px solid var(--hanji-surface);
+  box-shadow: 0 2px 6px rgba(30, 24, 18, 0.32);
+  transition: transform 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+  cursor: pointer;
+}
+
+.travel-dot-pin.tier-1 {
+  width: 11px;
+  height: 11px;
+  opacity: 0.85;
+}
+
+.travel-dot-pin.tier-2 {
+  width: 14px;
+  height: 14px;
+  opacity: 0.92;
+}
+
+.travel-dot-pin.tier-3 {
+  width: 18px;
+  height: 18px;
+  opacity: 1;
+}
+
+.travel-dot-pin:hover {
+  transform: scale(1.2);
+}
+
+.travel-dot-pin.active {
+  background: var(--seal-red);
+  opacity: 1;
+  transform: scale(1.28);
+  box-shadow: 0 0 0 3px rgba(154, 36, 36, 0.28), 0 2px 8px rgba(30, 24, 18, 0.35);
 }
 
 /* Responsive (Mobile / Tablet) */
