@@ -566,6 +566,32 @@ body {
   box-shadow: 0 0 0 3px rgba(154, 36, 36, 0.28), 0 2px 8px rgba(30, 24, 18, 0.35);
 }
 
+.leaflet-tooltip.city-label-tooltip {
+  background: rgba(244, 235, 215, 0.92);
+  border: 1px solid rgba(42, 34, 26, 0.45);
+  border-radius: 0;
+  color: var(--ink);
+  font-family: "Noto Serif KR", "Batang", serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 1px 5px;
+  box-shadow: 0 1px 4px rgba(30, 24, 18, 0.16);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.leaflet-tooltip.city-label-tooltip::before {
+  display: none;
+}
+
+.leaflet-tooltip.city-label-tooltip.active {
+  background: var(--seal-red);
+  border-color: var(--seal-red);
+  color: #fffcf4;
+  font-weight: 700;
+  z-index: 650;
+}
+
 /* Responsive (Mobile / Tablet) */
 @media (max-width: 900px) {
   .app-shell {

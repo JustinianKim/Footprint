@@ -82,6 +82,7 @@ const TRAVEL_DATA = [
   {
     id: 5,
     order: 5,
+    stops: [{ name: "타이베이", lat: 25.033, lng: 121.5654 }, { name: "타이중", lat: 24.1477, lng: 120.6736 }, { name: "가오슝", lat: 22.6273, lng: 120.3014 }],
     country: "대만",
     city: "타이베이",
     purpose: "여행",
@@ -99,6 +100,7 @@ const TRAVEL_DATA = [
   {
     id: 6,
     order: 6,
+    stops: [{ name: "마닐라", lat: 14.5995, lng: 120.9842 }, { name: "바콜로드", lat: 10.6765, lng: 122.9509 }],
     country: "필리핀",
     city: "바콜로드",
     purpose: "연수",
@@ -337,6 +339,7 @@ const TRAVEL_DATA = [
   {
     id: 20,
     order: 20,
+    stops: [{ name: "원저우", lat: 27.9938, lng: 120.6994 }, { name: "구이양", lat: 26.647, lng: 106.6302 }, { name: "상하이", lat: 31.2304, lng: 121.4737 }],
     country: "중국",
     city: "구이양",
     purpose: "여행",
@@ -490,6 +493,7 @@ const TRAVEL_DATA = [
   {
     id: 29,
     order: 29,
+    stops: [{ name: "칭다오", lat: 36.0671, lng: 120.3826 }, { name: "웨이팡", lat: 36.7067, lng: 119.1618 }, { name: "린이", lat: 35.1047, lng: 118.3564 }],
     country: "중국",
     city: "웨이팡",
     purpose: "출장",
@@ -524,6 +528,7 @@ const TRAVEL_DATA = [
   {
     id: 31,
     order: 31,
+    stops: [{ name: "원저우", lat: 27.9938, lng: 120.6994 }, { name: "구이양", lat: 26.647, lng: 106.6302 }],
     country: "중국",
     city: "원저우",
     purpose: "여행",
@@ -660,6 +665,7 @@ const TRAVEL_DATA = [
   {
     id: 39,
     order: 39,
+    stops: [{ name: "화롄", lat: 23.9872, lng: 121.6016 }, { name: "허환산", lat: 24.1426, lng: 121.2816 }, { name: "타이베이", lat: 25.033, lng: 121.5654 }],
     country: "대만",
     city: "화롄",
     purpose: "여행",
@@ -694,6 +700,7 @@ const TRAVEL_DATA = [
   {
     id: 41,
     order: 41,
+    stops: [{ name: "자이", lat: 23.4801, lng: 120.4491 }, { name: "아리산", lat: 23.5082, lng: 120.8025 }, { name: "일월담", lat: 23.8576, lng: 120.9159 }],
     country: "대만",
     city: "아리산",
     purpose: "여행",
@@ -728,6 +735,7 @@ const TRAVEL_DATA = [
   {
     id: 43,
     order: 43,
+    stops: [{ name: "타이베이", lat: 25.033, lng: 121.5654 }, { name: "타이중", lat: 24.1477, lng: 120.6736 }],
     country: "대만",
     city: "타이중",
     purpose: "여행",
@@ -847,6 +855,7 @@ const TRAVEL_DATA = [
   {
     id: 50,
     order: 50,
+    stops: [{ name: "광저우", lat: 23.1291, lng: 113.2644 }, { name: "구이양", lat: 26.647, lng: 106.6302 }],
     country: "중국",
     city: "광저우",
     purpose: "여행",
@@ -864,6 +873,7 @@ const TRAVEL_DATA = [
   {
     id: 51,
     order: 51,
+    stops: [{ name: "가오슝", lat: 22.6273, lng: 120.3014 }, { name: "타이난", lat: 22.9997, lng: 120.227 }],
     country: "대만",
     city: "가오슝",
     purpose: "출장",
@@ -949,6 +959,7 @@ const TRAVEL_DATA = [
   {
     id: 56,
     order: 56,
+    stops: [{ name: "가오슝", lat: 22.6273, lng: 120.3014 }, { name: "타이난", lat: 22.9997, lng: 120.227 }],
     country: "대만",
     city: "타이난",
     purpose: "출장",
@@ -1085,6 +1096,7 @@ const TRAVEL_DATA = [
   {
     id: 64,
     order: 64,
+    stops: [{ name: "가오슝", lat: 22.6273, lng: 120.3014 }, { name: "타오위안", lat: 24.9936, lng: 121.301 }],
     country: "대만",
     city: "가오슝",
     purpose: "여행",
@@ -1187,6 +1199,7 @@ const TRAVEL_DATA = [
   {
     id: 70,
     order: 70,
+    stops: [{ name: "타이난", lat: 22.9997, lng: 120.227 }, { name: "가오슝", lat: 22.6273, lng: 120.3014 }],
     country: "대만",
     city: "타이난",
     purpose: "출장",
@@ -1255,6 +1268,7 @@ const TRAVEL_DATA = [
   {
     id: 74,
     order: 74,
+    stops: [{ name: "타이중", lat: 24.1477, lng: 120.6736 }, { name: "난터우", lat: 23.9609, lng: 120.9719 }],
     country: "대만",
     city: "타이중",
     purpose: "여행",
@@ -1306,6 +1320,7 @@ const TRAVEL_DATA = [
   {
     id: 77,
     order: 77,
+    stops: [{ name: "안순", lat: 26.2531, lng: 105.9476 }, { name: "시안", lat: 34.3416, lng: 108.9398 }],
     country: "중국",
     city: "시안",
     purpose: "여행",
@@ -1340,6 +1355,7 @@ const TRAVEL_DATA = [
   {
     id: 79,
     order: 79,
+    stops: [{ name: "타이베이", lat: 25.033, lng: 121.5654 }, { name: "지룽", lat: 25.1276, lng: 121.7392 }],
     country: "대만",
     city: "지룽",
     purpose: "여행",
@@ -1493,6 +1509,7 @@ const TRAVEL_DATA = [
   {
     id: 88,
     order: 88,
+    stops: [{ name: "타오위안", lat: 24.9936, lng: 121.301 }, { name: "타이난", lat: 22.9997, lng: 120.227 }, { name: "타이중", lat: 24.1477, lng: 120.6736 }],
     country: "대만",
     city: "타이난",
     purpose: "여행",
@@ -1510,6 +1527,7 @@ const TRAVEL_DATA = [
   {
     id: 89,
     order: 89,
+    stops: [{ name: "타이중", lat: 24.1477, lng: 120.6736 }, { name: "허환산", lat: 24.1426, lng: 121.2816 }, { name: "타이베이", lat: 25.033, lng: 121.5654 }],
     country: "대만",
     city: "타이중",
     purpose: "여행",
@@ -1646,6 +1664,7 @@ const TRAVEL_DATA = [
   {
     id: 97,
     order: 97,
+    stops: [{ name: "지난", lat: 36.6512, lng: 117.1201 }, { name: "칭다오", lat: 36.0671, lng: 120.3826 }],
     country: "중국",
     city: "지난",
     purpose: "여행",
@@ -1680,6 +1699,7 @@ const TRAVEL_DATA = [
   {
     id: 99,
     order: 99,
+    stops: [{ name: "신베이 우라이", lat: 24.8655, lng: 121.5513 }, { name: "먀오리", lat: 24.5602, lng: 120.8214 }],
     country: "대만",
     city: "신베이 우라이",
     purpose: "여행",
@@ -1816,6 +1836,7 @@ const TRAVEL_DATA = [
   {
     id: 107,
     order: 107,
+    stops: [{ name: "타이베이", lat: 25.033, lng: 121.5654 }, { name: "타오위안", lat: 24.9936, lng: 121.301 }],
     country: "대만",
     city: "타오위안",
     purpose: "여행",
@@ -1850,6 +1871,7 @@ const TRAVEL_DATA = [
   {
     id: 109,
     order: 109,
+    stops: [{ name: "타이베이", lat: 25.033, lng: 121.5654 }, { name: "이란", lat: 24.757, lng: 121.753 }],
     country: "대만",
     city: "이란",
     purpose: "여행",
@@ -1986,6 +2008,7 @@ const TRAVEL_DATA = [
   {
     id: 117,
     order: 117,
+    stops: [{ name: "타이중", lat: 24.1477, lng: 120.6736 }, { name: "일월담", lat: 23.8576, lng: 120.9159 }],
     country: "대만",
     city: "타이중",
     purpose: "여행",
@@ -2020,6 +2043,7 @@ const TRAVEL_DATA = [
   {
     id: 119,
     order: 119,
+    stops: [{ name: "신베이", lat: 25.0169, lng: 121.4628 }, { name: "타오위안", lat: 24.9936, lng: 121.301 }],
     country: "대만",
     city: "타오위안",
     purpose: "미상",
@@ -2054,6 +2078,7 @@ const TRAVEL_DATA = [
   {
     id: 121,
     order: 121,
+    stops: [{ name: "가오슝", lat: 22.6273, lng: 120.3014 }, { name: "타이중", lat: 24.1477, lng: 120.6736 }],
     country: "대만",
     city: "가오슝",
     purpose: "미상",
@@ -2071,6 +2096,7 @@ const TRAVEL_DATA = [
   {
     id: 122,
     order: 122,
+    stops: [{ name: "타이중", lat: 24.1477, lng: 120.6736 }, { name: "타오위안", lat: 24.9936, lng: 121.301 }],
     country: "대만",
     city: "타이중",
     purpose: "미상",
@@ -2088,6 +2114,7 @@ const TRAVEL_DATA = [
   {
     id: 123,
     order: 123,
+    stops: [{ name: "크라이스트처치", lat: -43.5321, lng: 172.6362 }, { name: "테카포", lat: -44.0065, lng: 170.4771 }, { name: "와나카", lat: -44.7032, lng: 169.1321 }, { name: "퀸스타운", lat: -45.0312, lng: 168.6626 }],
     country: "뉴질랜드",
     city: "남섬",
     purpose: "여행",

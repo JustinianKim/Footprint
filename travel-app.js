@@ -11,8 +11,8 @@
   let playTimer = null;
 
   let cards = [];
-  let spotMarkers = new Map(); // coordKey -> { marker, tripIndices }
-  let activeArcLayer = null;
+  let spotMarkers = new Map(); // coordKey -> { marker, group }
+  let activeRouteLayers = [];
   let pathBounds = null;
 
   // 1. 헤더 초기화
@@ -92,7 +92,14 @@
     return `${Number(lat).toFixed(4)},${Number(lng).toFixed(4)}`;
   }
 
-  function buildCurvePoints(p1, p2, bowFactor = 0.14, steps = 28) {
+  function getTripStops(trip) {
+    if (Array.isArray(trip.stops) && trip.stops.length > 0) {
+      return trip.stops;
+    }
+    return [{ name: trip.city || trip.country, lat: trip.lat, lng: trip.lng }];
+  }
+
+  function buildCurvePoints(p1, p2, bowFactor = 0.14, steps = 26) {
     const lat1 = p1[0], lng1 = p1[1];
     const lat2 = p2[0], lng2 = p2[1];
     const dLat = lat2 - lat1;
@@ -184,14 +191,6 @@
       return pMatch && cMatch;
     });
 
-    // 통계 업데이트
-    const uniqueCountries = new Set(filteredTrips.map((t) => t.country).filter(Boolean));
-    const totalDays = filteredTrips.reduce((acc, t) => acc + (Number(t.days) || 0), 0);
-    document.getElementById("stat-countries").textContent = `${uniqueCountries.size}개국`;
-    document.getElementById("stat-trips").textContent = `${filteredTrips.length}회`;
-    const daysEl = document.getElementById("stat-days");
-    if (daysEl) daysEl.textContent = `${totalDays.toLocaleString()}일`;
-
     // 타임라인 카드 렌더링
     timelineListEl.innerHTML = "";
     cards = [];
@@ -238,26 +237,43 @@
       cards.push(card);
     });
 
-    // 지도 마커(도시별 그룹화) 렌더링
+    // 지도 마커(모든 방문 도시별 그룹화) 렌더링
     markersLayer.clearLayers();
     routesLayer.clearLayers();
-    activeArcLayer = null;
+    activeRouteLayers = [];
     spotMarkers = new Map();
 
     const groups = new Map();
     filteredTrips.forEach((trip, idx) => {
-      const key = coordKey(trip.lat, trip.lng);
-      if (!groups.has(key)) {
-        groups.set(key, {
-          lat: trip.lat,
-          lng: trip.lng,
-          label: trip.city || trip.country,
-          country: trip.country,
-          tripIndices: []
-        });
-      }
-      groups.get(key).tripIndices.push(idx);
+      const stops = getTripStops(trip);
+      const seenInTrip = new Set();
+      stops.forEach((stop) => {
+        const key = coordKey(stop.lat, stop.lng);
+        if (seenInTrip.has(key)) return;
+        seenInTrip.add(key);
+
+        if (!groups.has(key)) {
+          groups.set(key, {
+            lat: stop.lat,
+            lng: stop.lng,
+            label: stop.name || trip.city || trip.country,
+            country: trip.country,
+            tripIndices: []
+          });
+        }
+        groups.get(key).tripIndices.push(idx);
+      });
     });
+
+    // 통계 업데이트
+    const uniqueCountries = new Set(filteredTrips.map((t) => t.country).filter(Boolean));
+    const totalDays = filteredTrips.reduce((acc, t) => acc + (Number(t.days) || 0), 0);
+    document.getElementById("stat-countries").textContent = `${uniqueCountries.size}개국`;
+    const citiesEl = document.getElementById("stat-cities");
+    if (citiesEl) citiesEl.textContent = `${groups.size}곳`;
+    document.getElementById("stat-trips").textContent = `${filteredTrips.length}회`;
+    const daysEl = document.getElementById("stat-days");
+    if (daysEl) daysEl.textContent = `${totalDays.toLocaleString()}일`;
 
     const allPoints = [];
 
@@ -265,12 +281,12 @@
       allPoints.push([group.lat, group.lng]);
       const count = group.tripIndices.length;
 
-      // 한국에서 각 방문지로 향하는 은은한 배경 곡선
-      const bgPts = buildCurvePoints(KOREA_ORIGIN, [group.lat, group.lng], 0.14, 24);
+      // 한국에서 각 방문 도시로 향하는 은은한 배경 곡선
+      const bgPts = buildCurvePoints(KOREA_ORIGIN, [group.lat, group.lng], 0.14, 22);
       L.polyline(bgPts, {
         color: "#2c5545",
-        weight: 1.5,
-        opacity: 0.25,
+        weight: 1.2,
+        opacity: 0.2,
         dashArray: "4, 6",
         interactive: false
       }).addTo(routesLayer);
@@ -286,6 +302,12 @@
       });
 
       const marker = L.marker([group.lat, group.lng], { icon }).addTo(markersLayer);
+      marker.bindTooltip(escapeHtml(group.label), {
+        permanent: true,
+        direction: "top",
+        offset: [0, -(size / 2 + 3)],
+        className: "city-label-tooltip"
+      });
 
       marker.on("click", () => {
         stopPlayback();
@@ -325,32 +347,46 @@
     });
 
     const target = filteredTrips[idx];
-    const key = coordKey(target.lat, target.lng);
+    const stops = getTripStops(target);
+    const activeKeys = new Set(stops.map((s) => coordKey(s.lat, s.lng)));
 
     document.querySelectorAll(".travel-dot-pin[data-spot-key]").forEach((pin) => {
-      pin.classList.toggle("active", pin.dataset.spotKey === key);
+      pin.classList.toggle("active", activeKeys.has(pin.dataset.spotKey));
     });
 
-    // 선택된 여정의 강조 경로선 (한국 → 목적지)
-    if (activeArcLayer) {
-      routesLayer.removeLayer(activeArcLayer);
-      activeArcLayer = null;
-    }
-    const arcPts = buildCurvePoints(KOREA_ORIGIN, [target.lat, target.lng], 0.14, 30);
-    const arcColor = (target.purpose || target.tag) === "출장" ? "#9a2424" : "#2c5545";
-    activeArcLayer = L.polyline(arcPts, {
-      color: arcColor,
-      weight: 2.8,
-      opacity: 0.9,
-      dashArray: "8, 6",
-      className: "flowing-line"
-    }).addTo(routesLayer);
+    spotMarkers.forEach(({ marker }, key) => {
+      const tooltip = marker.getTooltip();
+      if (tooltip && tooltip.getElement()) {
+        tooltip.getElement().classList.toggle("active", activeKeys.has(key));
+      }
+    });
 
-    const spot = spotMarkers.get(key);
-    if (spot) {
-      const visitCount = spot.group.tripIndices.length;
-      const countLabel = visitCount > 1 ? ` · 이 지역 총 ${visitCount}회 방문` : "";
-      spot.marker.bindPopup(`
+    // 이전 강조 경로 제거 후 한국 -> 도시1 -> 도시2 -> ... 순서로 연결
+    activeRouteLayers.forEach((layer) => routesLayer.removeLayer(layer));
+    activeRouteLayers = [];
+
+    const arcColor = (target.purpose || target.tag) === "출장" ? "#9a2424" : "#2c5545";
+    let prevPt = KOREA_ORIGIN;
+    stops.forEach((stop, sIdx) => {
+      const currPt = [stop.lat, stop.lng];
+      const arcPts = buildCurvePoints(prevPt, currPt, sIdx === 0 ? 0.14 : 0.18, 28);
+      const line = L.polyline(arcPts, {
+        color: arcColor,
+        weight: 2.8,
+        opacity: 0.92,
+        dashArray: "8, 6",
+        className: "flowing-line"
+      }).addTo(routesLayer);
+      activeRouteLayers.push(line);
+      prevPt = currPt;
+    });
+
+    const primaryKey = coordKey(stops[0].lat, stops[0].lng);
+    const primarySpot = spotMarkers.get(primaryKey);
+    if (primarySpot) {
+      const visitCount = primarySpot.group.tripIndices.length;
+      const countLabel = visitCount > 1 ? ` · ${primarySpot.group.label} 총 ${visitCount}회` : "";
+      primarySpot.marker.bindPopup(`
         <div class="popup-content">
           <div class="popup-period">#${escapeHtml(target.order)} · ${escapeHtml(target.period)} (${escapeHtml(target.years)})</div>
           <div class="popup-title">${escapeHtml(target.title)}</div>
@@ -358,12 +394,17 @@
         </div>
       `);
       if (options.openPopup !== false) {
-        spot.marker.openPopup();
+        primarySpot.marker.openPopup();
       }
     }
 
     if (options.fly) {
-      map.flyTo([target.lat, target.lng], 6, { duration: 0.85 });
+      if (stops.length > 1) {
+        const stopBounds = L.latLngBounds(stops.map((s) => [s.lat, s.lng]));
+        map.flyToBounds(stopBounds, { padding: [80, 80], maxZoom: 9, duration: 0.85 });
+      } else {
+        map.flyTo([stops[0].lat, stops[0].lng], 6, { duration: 0.85 });
+      }
     }
 
     if (options.scroll && cards[idx]) {
