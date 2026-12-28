@@ -2,7 +2,12 @@
   "use strict";
 
   const allTrips = Array.isArray(TRAVEL_DATA) ? TRAVEL_DATA : [];
-  const KOREA_ORIGIN = [37.4602, 126.4407]; // 인천국제공항 기준
+  const KOREA_AIRPORTS = {
+    ICN: { code: "ICN", name: "인천공항", lat: 37.4602, lng: 126.4407 },
+    GMP: { code: "GMP", name: "김포공항", lat: 37.5587, lng: 126.7945 },
+    PUS: { code: "PUS", name: "김해공항", lat: 35.1795, lng: 128.9382 },
+    TAE: { code: "TAE", name: "대구공항", lat: 35.8941, lng: 128.6589 }
+  };
 
   let currentPurpose = "전체";
   let currentCountry = "전체";
@@ -69,15 +74,7 @@
 
   const markersLayer = L.layerGroup().addTo(map);
   const routesLayer = L.layerGroup().addTo(map);
-
-  // 출발지(한국) 마커
-  const homeIcon = L.divIcon({
-    className: "",
-    html: '<div class="travel-home-dot" title="대한민국 (출발)"></div>',
-    iconSize: [12, 12],
-    iconAnchor: [6, 6]
-  });
-  L.marker(KOREA_ORIGIN, { icon: homeIcon, interactive: false, zIndexOffset: -100 }).addTo(map);
+  const airportsLayer = L.layerGroup().addTo(map);
 
   function escapeHtml(str) {
     if (!str) return "";
@@ -90,6 +87,10 @@
 
   function coordKey(lat, lng) {
     return `${Number(lat).toFixed(4)},${Number(lng).toFixed(4)}`;
+  }
+
+  function getTripOrigin(trip) {
+    return KOREA_AIRPORTS[trip.origin || "ICN"] || KOREA_AIRPORTS.ICN;
   }
 
   function getTripStops(trip) {
@@ -240,8 +241,35 @@
     // 지도 마커(모든 방문 도시별 그룹화) 렌더링
     markersLayer.clearLayers();
     routesLayer.clearLayers();
+    airportsLayer.clearLayers();
     activeRouteLayers = [];
     spotMarkers = new Map();
+
+    const usedAirports = new Set();
+    filteredTrips.forEach((trip) => {
+      usedAirports.add(getTripOrigin(trip).code);
+      if (trip.returnAirport && KOREA_AIRPORTS[trip.returnAirport]) {
+        usedAirports.add(trip.returnAirport);
+      }
+    });
+
+    usedAirports.forEach((code) => {
+      const ap = KOREA_AIRPORTS[code];
+      const apIcon = L.divIcon({
+        className: "",
+        html: `<div class="travel-home-dot" title="${escapeHtml(ap.name)} (${escapeHtml(ap.code)})"></div>`,
+        iconSize: [10, 10],
+        iconAnchor: [5, 5]
+      });
+      L.marker([ap.lat, ap.lng], { icon: apIcon, interactive: false, zIndexOffset: -100 })
+        .bindTooltip(escapeHtml(ap.name), {
+          permanent: true,
+          direction: "top",
+          offset: [0, -6],
+          className: "city-label-tooltip airport-label"
+        })
+        .addTo(airportsLayer);
+    });
 
     const groups = new Map();
     filteredTrips.forEach((trip, idx) => {
@@ -281,15 +309,21 @@
       allPoints.push([group.lat, group.lng]);
       const count = group.tripIndices.length;
 
-      // 한국에서 각 방문 도시로 향하는 은은한 배경 곡선
-      const bgPts = buildCurvePoints(KOREA_ORIGIN, [group.lat, group.lng], 0.14, 22);
-      L.polyline(bgPts, {
-        color: "#2c5545",
-        weight: 1.2,
-        opacity: 0.2,
-        dashArray: "4, 6",
-        interactive: false
-      }).addTo(routesLayer);
+      // 해당 도시를 방문한 여정들의 출국 공항에서 향하는 은은한 배경 곡선
+      const originsForGroup = new Set(
+        group.tripIndices.map((tIdx) => getTripOrigin(filteredTrips[tIdx]).code)
+      );
+      originsForGroup.forEach((code) => {
+        const originAp = KOREA_AIRPORTS[code];
+        const bgPts = buildCurvePoints([originAp.lat, originAp.lng], [group.lat, group.lng], 0.14, 22);
+        L.polyline(bgPts, {
+          color: "#2c5545",
+          weight: 1.2,
+          opacity: 0.2,
+          dashArray: "4, 6",
+          interactive: false
+        }).addTo(routesLayer);
+      });
 
       const tier = count >= 10 ? "tier-3" : count >= 3 ? "tier-2" : "tier-1";
       const size = count >= 10 ? 18 : count >= 3 ? 14 : 11;
@@ -323,7 +357,10 @@
     });
 
     if (allPoints.length > 0) {
-      allPoints.push(KOREA_ORIGIN);
+      usedAirports.forEach((code) => {
+        const ap = KOREA_AIRPORTS[code];
+        allPoints.push([ap.lat, ap.lng]);
+      });
       pathBounds = L.latLngBounds(allPoints);
     } else {
       pathBounds = null;
@@ -361,12 +398,13 @@
       }
     });
 
-    // 이전 강조 경로 제거 후 한국 -> 도시1 -> 도시2 -> ... 순서로 연결
+    // 이전 강조 경로 제거 후 출국공항 -> 도시1 -> 도시2 -> ... (필요 시 귀국공항) 순서로 연결
     activeRouteLayers.forEach((layer) => routesLayer.removeLayer(layer));
     activeRouteLayers = [];
 
+    const originAp = getTripOrigin(target);
     const arcColor = (target.purpose || target.tag) === "출장" ? "#9a2424" : "#2c5545";
-    let prevPt = KOREA_ORIGIN;
+    let prevPt = [originAp.lat, originAp.lng];
     stops.forEach((stop, sIdx) => {
       const currPt = [stop.lat, stop.lng];
       const arcPts = buildCurvePoints(prevPt, currPt, sIdx === 0 ? 0.14 : 0.18, 28);
@@ -381,16 +419,31 @@
       prevPt = currPt;
     });
 
+    if (target.returnAirport && target.returnAirport !== originAp.code && KOREA_AIRPORTS[target.returnAirport]) {
+      const retAp = KOREA_AIRPORTS[target.returnAirport];
+      const retPts = buildCurvePoints(prevPt, [retAp.lat, retAp.lng], 0.16, 26);
+      const retLine = L.polyline(retPts, {
+        color: arcColor,
+        weight: 2.0,
+        opacity: 0.65,
+        dashArray: "4, 6"
+      }).addTo(routesLayer);
+      activeRouteLayers.push(retLine);
+    }
+
     const primaryKey = coordKey(stops[0].lat, stops[0].lng);
     const primarySpot = spotMarkers.get(primaryKey);
     if (primarySpot) {
       const visitCount = primarySpot.group.tripIndices.length;
       const countLabel = visitCount > 1 ? ` · ${primarySpot.group.label} 총 ${visitCount}회` : "";
+      const retLabel = target.returnAirport && KOREA_AIRPORTS[target.returnAirport]
+        ? ` → ${KOREA_AIRPORTS[target.returnAirport].name} 귀국`
+        : "";
       primarySpot.marker.bindPopup(`
         <div class="popup-content">
           <div class="popup-period">#${escapeHtml(target.order)} · ${escapeHtml(target.period)} (${escapeHtml(target.years)})</div>
           <div class="popup-title">${escapeHtml(target.title)}</div>
-          <div class="popup-region">${escapeHtml(target.tag || "")}${escapeHtml(countLabel)}</div>
+          <div class="popup-region">${escapeHtml(originAp.name)} 출발${escapeHtml(retLabel)} · ${escapeHtml(target.tag || "")}${escapeHtml(countLabel)}</div>
         </div>
       `);
       if (options.openPopup !== false) {

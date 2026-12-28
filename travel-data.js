@@ -237,6 +237,8 @@ const TRAVEL_DATA = [
   {
     id: 14,
     order: 14,
+    origin: "ICN",
+    returnAirport: "PUS",
     country: "대만",
     city: "타이베이",
     purpose: "여행",
@@ -1356,6 +1358,7 @@ const TRAVEL_DATA = [
   {
     id: 79,
     order: 79,
+    origin: "TAE",
     stops: [{ name: "타이베이", lat: 25.033, lng: 121.5654 }, { name: "지룽", lat: 25.1276, lng: 121.7392 }],
     country: "대만",
     city: "지룽",
@@ -1820,6 +1823,8 @@ const TRAVEL_DATA = [
   {
     id: 106,
     order: 106,
+    origin: "ICN",
+    returnAirport: "PUS",
     country: "대만",
     city: "타이베이",
     purpose: "여행",
@@ -2079,6 +2084,8 @@ const TRAVEL_DATA = [
   {
     id: 121,
     order: 121,
+    origin: "GMP",
+    returnAirport: "ICN",
     stops: [{ name: "가오슝", lat: 22.6273, lng: 120.3014 }, { name: "타이중", lat: 24.1477, lng: 120.6736 }],
     country: "대만",
     city: "가오슝",
@@ -2097,6 +2104,8 @@ const TRAVEL_DATA = [
   {
     id: 122,
     order: 122,
+    origin: "PUS",
+    returnAirport: "ICN",
     stops: [{ name: "타이중", lat: 24.1477, lng: 120.6736 }, { name: "타오위안", lat: 24.9936, lng: 121.301 }],
     country: "대만",
     city: "타이중",
